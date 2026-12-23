@@ -1,0 +1,324 @@
+{
+ "run_id": "20261125T171647Z-naming-r1",
+ "scenario": "naming",
+ "gate": "naming",
+ "rig": "laptop",
+ "prereg_commit": "ad7b0d51fbc869520680d85b5de5b18512308eaa",
+ "rehearsal": false,
+ "harness_commit": "7b1f4ff97c22635bf4226a0e0776a6d19fd132e9",
+ "anchor_ms": 1795627200000,
+ "bound_after_write_s": 19.0,
+ "bound_after_change_s": 85.0,
+ "bounds_source": "manifest",
+ "valid": true,
+ "validity_reasons": [],
+ "episodes": [
+  {
+   "k": 1,
+   "episodeSeq": 2,
+   "index_set": [
+    "provenance-detailed-ep-2"
+   ],
+   "store_by_index": {
+    "provenance-detailed-ep-2": 3000
+   },
+   "store_count": 3000,
+   "job_count": 3000,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 1,
+   "designated_index": "provenance-detailed-ep-2",
+   "outside_docs": 0,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-ep-2"
+    ],
+    "jobCount": 3000,
+    "storeCount": 3000,
+    "checkpointId": 68,
+    "gateSnapshotAt": 1795627383222,
+    "refEnd": 1795627380000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795627378423,
+   "last_write_index": "provenance-detailed-ep-2",
+   "release_window_end_ms": 1795627380000,
+   "last_write_ms": 1795627382005,
+   "block_ms": 1795627473013,
+   "blocked_one_segment_ms": 1795627474009,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 91.008,
+   "change_source": "operator-log",
+   "level_change_ms": 1795627350068,
+   "change_to_block_s": 122.945,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  },
+  {
+   "k": 2,
+   "episodeSeq": 4,
+   "index_set": [
+    "provenance-detailed-ep-4"
+   ],
+   "store_by_index": {
+    "provenance-detailed-ep-4": 6000
+   },
+   "store_count": 6000,
+   "job_count": 6000,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 1,
+   "designated_index": "provenance-detailed-ep-4",
+   "outside_docs": 0,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-ep-4"
+    ],
+    "jobCount": 6000,
+    "storeCount": 6000,
+    "checkpointId": 116,
+    "gateSnapshotAt": 1795627623222,
+    "refEnd": 1795627620000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795627619460,
+   "last_write_index": "provenance-detailed-ep-4",
+   "release_window_end_ms": 1795627620000,
+   "last_write_ms": 1795627622013,
+   "block_ms": 1795627714015,
+   "blocked_one_segment_ms": 1795627715009,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 92.002,
+   "change_source": "operator-log",
+   "level_change_ms": 1795627618081,
+   "change_to_block_s": 95.934,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  },
+  {
+   "k": 3,
+   "episodeSeq": 6,
+   "index_set": [
+    "provenance-detailed-ep-6"
+   ],
+   "store_by_index": {
+    "provenance-detailed-ep-6": 4500
+   },
+   "store_count": 4500,
+   "job_count": 4500,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 1,
+   "designated_index": "provenance-detailed-ep-6",
+   "outside_docs": 0,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-ep-6"
+    ],
+    "jobCount": 4500,
+    "storeCount": 4500,
+    "checkpointId": 176,
+    "gateSnapshotAt": 1795627923223,
+    "refEnd": 1795627920000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795627918737,
+   "last_write_index": "provenance-detailed-ep-6",
+   "release_window_end_ms": 1795627920000,
+   "last_write_ms": 1795627922011,
+   "block_ms": 1795628013013,
+   "blocked_one_segment_ms": 1795628013013,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 91.002,
+   "change_source": "operator-log",
+   "level_change_ms": 1795627865061,
+   "change_to_block_s": 147.952,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  }
+ ],
+ "run": {
+  "job_failures": 0,
+  "expected_job_failures": 0,
+  "rejected_writes_exceptions": 0,
+  "rejected_writes_log_lines": 0,
+  "assertion_failures": 0,
+  "late_writes_after_block": 0,
+  "empty_indices": [],
+  "empty_indices_incl_write_index": [
+   "provenance-detailed-000001"
+  ],
+  "detailed_indices": [
+   "provenance-detailed-000001",
+   "provenance-detailed-ep-2",
+   "provenance-detailed-ep-4",
+   "provenance-detailed-ep-6"
+  ],
+  "docs_without_episode": 0,
+  "sampler_errors": 0,
+  "sampler_indices": 4,
+  "seal_log_sources": {
+   "index_docs": 63,
+   "log_records": 63,
+   "records": 63
+  },
+  "driver": {
+   "produced": 1945000,
+   "load_start_ms": 1795627181630,
+   "load_end_ms": 1795627961585,
+   "seconds": 779.955,
+   "achieved_rps": 2493.7
+  },
+  "checkpoints": {
+   "completed_unique": 230,
+   "duration_ms_max": 928,
+   "duration_ms_median": 111,
+   "trigger_gap_ms_median": 5000,
+   "failed": 0,
+   "restored": 0,
+   "job_states": [
+    "RUNNING"
+   ]
+  },
+  "outside_actions": [
+   {
+    "actor": "idle-closer",
+    "action": "close",
+    "index": "provenance-detailed-ep-2",
+    "t_ms": 1795627472014,
+    "last_change_ms": 1795627382005,
+    "index_total": 3000,
+    "block_done_ms": 1795627472100,
+    "merge_done_ms": 1795627472238
+   },
+   {
+    "actor": "idle-closer",
+    "action": "close",
+    "index": "provenance-detailed-ep-4",
+    "t_ms": 1795627713014,
+    "last_change_ms": 1795627622013,
+    "index_total": 6000,
+    "block_done_ms": 1795627713084,
+    "merge_done_ms": 1795627713306
+   },
+   {
+    "actor": "idle-closer",
+    "action": "close",
+    "index": "provenance-detailed-ep-6",
+    "t_ms": 1795628012015,
+    "last_change_ms": 1795627922011,
+    "index_total": 4500,
+    "block_done_ms": 1795628012096,
+    "merge_done_ms": 1795628012246
+   }
+  ],
+  "delete": {
+   "episode": 2,
+   "share_bytes_freed_at_once_pct": 100.0,
+   "docs_deleted_after": 0,
+   "foreign_docs_touched": 0,
+   "call_time_ms": 76,
+   "unblock_needed": false,
+   "actions": [
+    {
+     "index": "provenance-detailed-ep-2",
+     "kind": "delete-index",
+     "ok": true
+    }
+   ],
+   "all_ok": true
+  },
+  "validity": {
+   "rate_target": 2500,
+   "rate_min_share": 0.97,
+   "rate_achieved": 2493.7,
+   "sampler_coverage": 1.0,
+   "sampler_seconds": [
+    1020,
+    1020
+   ],
+   "sampler_rows": 3076,
+   "sampler_errors": 0
+  }
+ },
+ "checks": {
+  "episodes_sealed_within_bound": 0,
+  "reaches_sealed_within_bound_on_all": false,
+  "rejected_writes_0": true
+ },
+ "verdict": "benefit-holds",
+ "verdict_reasons": [],
+ "predictions": {
+  "writable_after_last_write_s": [
+   91.008,
+   92.002,
+   91.002
+  ],
+  "writable_after_last_write_s_censored": [
+   null,
+   null,
+   null
+  ],
+  "change_to_block_s": [
+   122.945,
+   95.934,
+   147.952
+  ],
+  "episodes_within_write_bound": 0
+ },
+ "notes": []
+}

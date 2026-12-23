@@ -1,0 +1,309 @@
+{
+ "run_id": "20261125T155645Z-polled-r1",
+ "scenario": "polled",
+ "gate": "polled",
+ "rig": "laptop",
+ "prereg_commit": "ad7b0d51fbc869520680d85b5de5b18512308eaa",
+ "rehearsal": false,
+ "harness_commit": "7b1f4ff97c22635bf4226a0e0776a6d19fd132e9",
+ "anchor_ms": 1795622400000,
+ "bound_after_write_s": 19.0,
+ "bound_after_change_s": 85.0,
+ "bounds_source": "manifest",
+ "valid": true,
+ "validity_reasons": [],
+ "episodes": [
+  {
+   "k": 1,
+   "episodeSeq": 2,
+   "index_set": [
+    "provenance-detailed-000003"
+   ],
+   "store_by_index": {
+    "provenance-detailed-000003": 3000
+   },
+   "store_count": 3000,
+   "job_count": 3000,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 1,
+   "designated_index": null,
+   "outside_docs": null,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-000003"
+    ],
+    "jobCount": 3000,
+    "storeCount": 3000,
+    "checkpointId": 67,
+    "gateSnapshotAt": 1795622584176,
+    "refEnd": 1795622580000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795622579766,
+   "last_write_index": "provenance-detailed-000003",
+   "release_window_end_ms": 1795622580000,
+   "last_write_ms": 1795622582006,
+   "block_ms": 1795622718014,
+   "blocked_one_segment_ms": 1795622791008,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 136.008,
+   "change_source": "operator-log",
+   "level_change_ms": 1795622550088,
+   "change_to_block_s": 167.926,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  },
+  {
+   "k": 2,
+   "episodeSeq": 4,
+   "index_set": [
+    "provenance-detailed-000004",
+    "provenance-detailed-000005"
+   ],
+   "store_by_index": {
+    "provenance-detailed-000004": 3000,
+    "provenance-detailed-000005": 3000
+   },
+   "store_count": 6000,
+   "job_count": 6000,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 2,
+   "designated_index": null,
+   "outside_docs": null,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-000004",
+     "provenance-detailed-000005"
+    ],
+    "jobCount": 6000,
+    "storeCount": 6000,
+    "checkpointId": 115,
+    "gateSnapshotAt": 1795622824174,
+    "refEnd": 1795622820000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795622818669,
+   "last_write_index": "provenance-detailed-000005",
+   "release_window_end_ms": 1795622820000,
+   "last_write_ms": 1795622823005,
+   "block_ms": 1795622958013,
+   "blocked_one_segment_ms": 1795623029009,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 135.008,
+   "change_source": "operator-log",
+   "level_change_ms": 1795622818069,
+   "change_to_block_s": 139.944,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  },
+  {
+   "k": 3,
+   "episodeSeq": 6,
+   "index_set": [
+    "provenance-detailed-000007",
+    "provenance-detailed-000008"
+   ],
+   "store_by_index": {
+    "provenance-detailed-000007": 3000,
+    "provenance-detailed-000008": 1500
+   },
+   "store_count": 4500,
+   "job_count": 4500,
+   "store_minus_job": 0,
+   "job_count_complete": true,
+   "completeness_pct": 100.0,
+   "foreign_docs": 0,
+   "foreign_share_pct": 0.0,
+   "indices_per_episode": 2,
+   "designated_index": null,
+   "outside_docs": null,
+   "seal_records": 0,
+   "seal": {
+    "type": "count",
+    "episodes": null,
+    "index": null,
+    "indices": [
+     "provenance-detailed-000007",
+     "provenance-detailed-000008"
+    ],
+    "jobCount": 4500,
+    "storeCount": 4500,
+    "checkpointId": 175,
+    "gateSnapshotAt": 1795623124178,
+    "refEnd": 1795623120000,
+    "sealStartAt": null,
+    "rolloverAt": null,
+    "rolledOverHere": null,
+    "blockAt": null,
+    "mergeAt": null,
+    "attempts": null
+   },
+   "sealed_by_count_step": false,
+   "rollovers_recorded": 0,
+   "sealer_merge": null,
+   "last_window_end_ms": 1795623119886,
+   "last_write_index": "provenance-detailed-000008",
+   "release_window_end_ms": 1795623120000,
+   "last_write_ms": 1795623123005,
+   "block_ms": 1795623318008,
+   "blocked_one_segment_ms": 1795623379011,
+   "never_blocked_indices": [],
+   "writable_after_last_write_s": 195.003,
+   "change_source": "operator-log",
+   "level_change_ms": 1795623065066,
+   "change_to_block_s": 252.942,
+   "within_write_bound": false,
+   "within_change_bound": false,
+   "sealed_complete_within_bound": false,
+   "late_writes_after_block": 0,
+   "times_measured_or_censored": true
+  }
+ ],
+ "run": {
+  "job_failures": 0,
+  "expected_job_failures": 0,
+  "rejected_writes_exceptions": 0,
+  "rejected_writes_log_lines": 0,
+  "assertion_failures": 0,
+  "late_writes_after_block": 0,
+  "empty_indices": [
+   "provenance-detailed-000001",
+   "provenance-detailed-000002",
+   "provenance-detailed-000006",
+   "provenance-detailed-000009"
+  ],
+  "empty_indices_incl_write_index": [
+   "provenance-detailed-000001",
+   "provenance-detailed-000002",
+   "provenance-detailed-000006",
+   "provenance-detailed-000009"
+  ],
+  "detailed_indices": [
+   "provenance-detailed-000001",
+   "provenance-detailed-000002",
+   "provenance-detailed-000003",
+   "provenance-detailed-000004",
+   "provenance-detailed-000005",
+   "provenance-detailed-000006",
+   "provenance-detailed-000007",
+   "provenance-detailed-000008",
+   "provenance-detailed-000009",
+   "provenance-detailed-000010"
+  ],
+  "docs_without_episode": 0,
+  "sampler_errors": 0,
+  "sampler_indices": 10,
+  "seal_log_sources": {
+   "index_docs": 63,
+   "log_records": 63,
+   "records": 63
+  },
+  "driver": {
+   "produced": 1945000,
+   "load_start_ms": 1795622380982,
+   "load_end_ms": 1795623160932,
+   "seconds": 779.95,
+   "achieved_rps": 2493.7
+  },
+  "checkpoints": {
+   "completed_unique": 230,
+   "duration_ms_max": 811,
+   "duration_ms_median": 122,
+   "trigger_gap_ms_median": 5000,
+   "failed": 1,
+   "restored": 0,
+   "job_states": [
+    "RUNNING"
+   ]
+  },
+  "outside_actions": [],
+  "delete": {
+   "episode": 2,
+   "share_bytes_freed_at_once_pct": 100.0,
+   "docs_deleted_after": 0,
+   "foreign_docs_touched": 0,
+   "call_time_ms": 61,
+   "unblock_needed": false,
+   "actions": [
+    {
+     "index": "provenance-detailed-000003",
+     "kind": "delete-index",
+     "ok": true
+    }
+   ],
+   "all_ok": true
+  },
+  "validity": {
+   "rate_target": 2500,
+   "rate_min_share": 0.97,
+   "rate_achieved": 2493.7,
+   "sampler_coverage": 1.0,
+   "sampler_seconds": [
+    1020,
+    1020
+   ],
+   "sampler_rows": 6102,
+   "sampler_errors": 0
+  }
+ },
+ "checks": {
+  "episodes_meeting_method_criteria": 0,
+  "reaches_method_criteria_on_all": false
+ },
+ "verdict": "benefit-holds",
+ "verdict_reasons": [],
+ "predictions": {
+  "writable_after_last_write_s": [
+   136.008,
+   135.008,
+   195.003
+  ],
+  "writable_after_last_write_s_censored": [
+   null,
+   null,
+   null
+  ],
+  "episode_2_in_at_least_2_indices": true,
+  "at_least_one_empty_index": true,
+  "every_episode_writable_over_bound_or_shared": true
+ },
+ "notes": []
+}

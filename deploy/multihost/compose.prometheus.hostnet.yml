@@ -1,0 +1,6 @@
+# Host-networking overlay for compose.prometheus.yml; see compose.service.hostnet.yml.
+# Binds 9090 on the machine. Targets are flink-jobmanager (host entry) and the TaskManagers' addresses.
+services:
+  prometheus:
+    network_mode: host
+    ports: !reset []

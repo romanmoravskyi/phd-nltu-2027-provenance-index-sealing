@@ -1,0 +1,191 @@
+#cloud-config
+# Rig machine bootstrap (role: ${role}). Ubuntu 24.04. Installs Docker Engine with the compose plugin
+# from Docker's own repository (compose 2.24 or newer is needed for the host-networking overlays),
+# chrony (it keeps the clocks of the machines together), and lets the driver reach this machine's
+# Docker over SSH with the rig key.
+%{ if role == "driver" ~}
+# Hypercare: T0 of the session, written once at the first boot, before anything else.
+bootcmd:
+  - mkdir -p /var/lib/pav2mh-hypercare && [ -f /var/lib/pav2mh-hypercare/t0 ] || date +%s > /var/lib/pav2mh-hypercare/t0
+%{ endif ~}
+package_update: true
+packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - chrony
+  - git
+  - iperf3
+
+write_files:
+  # Private network interface: the private NIC (enp7s0) may be attached after cloud-init rendered the network
+  # config. It then stays down with no 10.0.0.x address, and the machines cannot reach each other. This file makes
+  # systemd-networkd run DHCP on any enp* link, also one that appears later; runcmd applies it.
+  - path: /etc/netplan/60-hcloud-private.yaml
+    permissions: "0600"
+    content: |
+      network:
+        version: 2
+        ethernets:
+          hcloud-private:
+            match:
+              name: "enp*"
+            dhcp4: true
+  # OpenSearch refuses to start below this (Docker Desktop sets it already, a plain VM does not).
+  - path: /etc/sysctl.d/90-opensearch.conf
+    content: |
+      vm.max_map_count=262144
+  # docker -H ssh:// opens several SSH sessions at once; the defaults (10 sessions, 10:30:100 startups)
+  # can refuse some of them under the harness's parallel calls.
+  - path: /etc/ssh/sshd_config.d/90-docker-over-ssh.conf
+    content: |
+      MaxSessions 64
+      MaxStartups 64:30:128
+  # Bootstrap. Right after `netplan apply` a download can fail with "Could not resolve host", and a failed
+  # runcmd line does not stop the next one, so a broken machine could still look ready. This script runs under
+  # `set -euo pipefail`: it waits until DNS resolves after `netplan apply`, retries every download with
+  # backoff, checks that Docker actually runs, and only then writes /var/lib/pav2mh-ready. On any failure it
+  # writes /var/lib/pav2mh-failed (step and exit code) instead; the full log is /var/log/pav2mh-bootstrap.log.
+  # Terraform template: the script uses no braced shell variables, so nothing in it needs escaping.
+  - path: /usr/local/sbin/pav2mh-bootstrap.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      LOG=/var/log/pav2mh-bootstrap.log
+      READY=/var/lib/pav2mh-ready
+      FAILED=/var/lib/pav2mh-failed
+      exec >>"$LOG" 2>&1
+      rm -f "$READY" "$FAILED"
+      STEP=start
+      log() { echo "pav2mh-bootstrap $(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }
+      on_exit() {
+        local rc=$?
+        if [ "$rc" -ne 0 ]; then
+          log "FAILED at step '$STEP' (exit $rc); no ready marker"
+          echo "step=$STEP exit=$rc time=$(date -u +%Y-%m-%dT%H:%M:%SZ) log=$LOG" > "$FAILED"
+          # Also on the console, so it shows in cloud-init-output.log and the Hetzner console.
+          echo "pav2mh-bootstrap FAILED at step '$STEP' (exit $rc), see $LOG" > /dev/console || true
+        fi
+      }
+      trap on_exit EXIT
+      # retry <attempts> <command...>: waits 5, 10, 20, 40, 60, 60 ... s between attempts.
+      retry() {
+        local n=$1 i=1 delay=5
+        shift
+        while true; do
+          if "$@"; then return 0; fi
+          if [ "$i" -ge "$n" ]; then log "gave up after $n attempts: $*"; return 1; fi
+          log "attempt $i of $n failed: $*; next in $delay s"
+          sleep "$delay"
+          i=$((i + 1))
+          delay=$((delay * 2))
+          if [ "$delay" -gt 60 ]; then delay=60; fi
+        done
+      }
+      # wait_dns <host> <timeout s>: poll until the name resolves.
+      wait_dns() {
+        local host=$1 deadline=$(($(date +%s) + $2))
+        until getent ahosts "$host" > /dev/null; do
+          if [ "$(date +%s)" -ge "$deadline" ]; then
+            log "DNS: $host does not resolve after $2 s"
+            resolvectl status || true
+            return 1
+          fi
+          sleep 2
+        done
+        log "DNS: $host resolves"
+      }
+%{ if role == "driver" ~}
+      IMAGES="mcr.microsoft.com/dotnet/sdk:8.0"
+%{ else ~}
+      IMAGES="flink:1.19.1-scala_2.12-java17 opensearchproject/opensearch:2.15.0 confluentinc/cp-kafka:7.6.1 confluentinc/cp-zookeeper:7.6.1 prom/prometheus:v3.13.1"
+%{ endif ~}
+      APT="apt-get -o Acquire::Retries=5 -o DPkg::Lock::Timeout=300"
+      export DEBIAN_FRONTEND=noninteractive
+      log "start (role ${role})"
+
+      STEP=netplan-apply
+      netplan apply
+      STEP=wait-network
+      /usr/lib/systemd/systemd-networkd-wait-online --any --timeout=120 || log "networkd-wait-online timed out; the DNS check decides"
+      STEP=wait-dns
+      wait_dns download.docker.com 300
+      wait_dns archive.ubuntu.com 120
+
+      # Base packages again: a failed cloud-init packages module does not stop the boot.
+      STEP=apt-base
+      retry 6 $APT update
+      retry 6 $APT install -y ca-certificates curl gnupg chrony git iperf3
+
+      STEP=docker-repo
+      install -m 0755 -d /etc/apt/keyrings
+      retry 6 curl -fsSL --connect-timeout 20 https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+      chmod a+r /etc/apt/keyrings/docker.asc
+      . /etc/os-release
+      echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" > /etc/apt/sources.list.d/docker.list
+      STEP=docker-install
+      retry 6 $APT update
+      retry 6 $APT install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+      STEP=services
+      systemctl enable --now docker chrony
+      systemctl reload ssh || systemctl reload sshd || true
+
+      # Pre-pull the images of this role so the first reset does not wait on the registry.
+      STEP=image-pull
+      for image in $IMAGES; do
+        retry 6 docker pull "$image"
+      done
+
+      STEP=verify
+      docker info --format 'docker {{.ServerVersion}}, {{.NCPU}} CPU'
+      docker compose version
+      systemctl is-active docker chrony
+      command -v git iperf3 chronyc curl
+      for image in $IMAGES; do
+        docker image inspect "$image" --format '{{.Id}}' > /dev/null
+      done
+
+      STEP=done
+      touch "$READY"
+      log "ready: $READY written"
+%{ if role == "driver" ~}
+  # The rig key: the driver's harness reaches every machine's Docker as root over the private network.
+  - path: /root/.ssh/id_ed25519
+    permissions: "0600"
+    content: |
+      ${indent(6, cluster_private_key)}
+  - path: /root/.ssh/config
+    permissions: "0600"
+    content: |
+      Host 10.0.0.*
+        User root
+        IdentityFile /root/.ssh/id_ed25519
+        StrictHostKeyChecking accept-new
+        ServerAliveInterval 30
+  # Hypercare (deploy/multihost/hypercare/): the run queue as a systemd unit, independent of any
+  # SSH session; `hypercare start` enables it after the preflight. Auto-destroy off: no token, no guard timer.
+  - path: /opt/pav2mh-hypercare/hypercare.py
+    permissions: "0755"
+    encoding: gz+b64
+    content: ${hypercare_py}
+  - path: /etc/systemd/system/pav2mh-queue.service
+    encoding: gz+b64
+    content: ${hypercare_queue_svc}
+  - path: /etc/pav2mh-hypercare/hypercare.env
+    content: |
+      AUTO_DESTROY=0
+%{ endif ~}
+
+runcmd:
+  # The rig key goes to root explicitly (cloud-config ssh_authorized_keys targets the image's default user).
+  - install -m 0700 -d /root/.ssh
+  - echo '${cluster_public_key}' >> /root/.ssh/authorized_keys
+  - chmod 0600 /root/.ssh/authorized_keys
+  - sysctl --system
+%{ if role == "driver" ~}
+  - ln -sf /opt/pav2mh-hypercare/hypercare.py /usr/local/bin/hypercare
+  - systemctl daemon-reload
+%{ endif ~}
+  # Everything that needs the network, and the ready marker, in one fail-fast script (see its header).
+  - [bash, /usr/local/sbin/pav2mh-bootstrap.sh]

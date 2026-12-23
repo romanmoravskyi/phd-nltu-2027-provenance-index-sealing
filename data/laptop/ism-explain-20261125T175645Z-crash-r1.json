@@ -1,0 +1,94 @@
+﻿{
+    "provenance-detailed-000002":  {
+                                       "index.plugins.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index.opendistro.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index":  "provenance-detailed-000002",
+                                       "index_uuid":  "U01W2WJiTdSPazzVqKlbNA",
+                                       "policy_id":  "provenance-episode-seal",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "index_creation_date":  1795629786615,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000003":  {
+                                       "index.plugins.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index.opendistro.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index":  "provenance-detailed-000003",
+                                       "index_uuid":  "uQgMSqM2RFWgfKiL4_mbSQ",
+                                       "policy_id":  "provenance-episode-seal",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "index_creation_date":  1795630025402,
+                                       "state":  {
+                                                     "name":  "warm",
+                                                     "start_time":  1795630445445
+                                                 },
+                                       "action":  {
+                                                      "name":  "force_merge",
+                                                      "start_time":  1795630445445,
+                                                      "index":  0,
+                                                      "failed":  false,
+                                                      "consumed_retries":  0,
+                                                      "last_retry_time":  0
+                                                  },
+                                       "step":  {
+                                                    "name":  "wait_for_force_merge",
+                                                    "start_time":  1795630565442,
+                                                    "step_status":  "completed"
+                                                },
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Successfully confirmed segments force merged [index=provenance-detailed-000003]"
+                                                },
+                                       "enabled":  true
+                                   },
+    "provenance-detailed-000004":  {
+                                       "index.plugins.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index.opendistro.index_state_management.policy_id":  "provenance-episode-seal",
+                                       "index":  "provenance-detailed-000004",
+                                       "index_uuid":  "MF4n8AC7RXiMfBlZJVesQQ",
+                                       "policy_id":  "provenance-episode-seal",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  false,
+                                       "index_creation_date":  1795630325377,
+                                       "state":  {
+                                                     "name":  "hot",
+                                                     "start_time":  1795630385418
+                                                 },
+                                       "action":  {
+                                                      "name":  "rollover",
+                                                      "start_time":  1795630445420,
+                                                      "index":  0,
+                                                      "failed":  false,
+                                                      "consumed_retries":  0,
+                                                      "last_retry_time":  0
+                                                  },
+                                       "step":  {
+                                                    "name":  "attempt_rollover",
+                                                    "start_time":  1795630445420,
+                                                    "step_status":  "condition_not_met"
+                                                },
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Pending rollover of index [index=provenance-detailed-000004]",
+                                                    "conditions":  {
+                                                                       "min_size":  {
+                                                                                        "condition":  "1gb",
+                                                                                        "current":  "0b"
+                                                                                    }
+                                                                   }
+                                                },
+                                       "enabled":  true
+                                   },
+    "total_managed_indices":  3
+}

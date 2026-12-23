@@ -1,0 +1,23 @@
+﻿{
+    "provenance-detailed-000005":  {
+                                       "index.plugins.index_state_management.policy_id":  null,
+                                       "index.opendistro.index_state_management.policy_id":  null,
+                                       "enabled":  null
+                                   },
+    "provenance-detailed-000003":  {
+                                       "index.plugins.index_state_management.policy_id":  null,
+                                       "index.opendistro.index_state_management.policy_id":  null,
+                                       "enabled":  null
+                                   },
+    "provenance-detailed-000004":  {
+                                       "index.plugins.index_state_management.policy_id":  null,
+                                       "index.opendistro.index_state_management.policy_id":  null,
+                                       "enabled":  null
+                                   },
+    "provenance-detailed-000002":  {
+                                       "index.plugins.index_state_management.policy_id":  null,
+                                       "index.opendistro.index_state_management.policy_id":  null,
+                                       "enabled":  null
+                                   },
+    "total_managed_indices":  0
+}

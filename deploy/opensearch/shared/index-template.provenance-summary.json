@@ -1,0 +1,30 @@
+{
+  "index_patterns": ["provenance-summary-*"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "5s",
+      "codec": "best_compression",
+      "plugins.index_state_management.rollover_alias": "provenance-summary-write"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "sensorId":        { "type": "keyword" },
+        "windowStart":     { "type": "date", "format": "epoch_millis" },
+        "windowEnd":       { "type": "date", "format": "epoch_millis" },
+        "provenanceLevel": { "type": "keyword" },
+        "tupleCount":      { "type": "integer" },
+        "summary": {
+          "type": "object",
+          "dynamic": true
+        }
+      }
+    }
+  },
+  "_meta": {
+    "description": "SUMMARY-level provenance documents, one per alert, written by EpisodeRouterOperator through the provenance-summary-write alias. The slower refresh_interval and the best_compression codec fit an index that is written once and read rarely. ISM needs rollover_alias for a rollover; ism-policy.provenance-episode-seal.json also matches these indices. windowStart and windowEnd are epoch millis."
+  }
+}

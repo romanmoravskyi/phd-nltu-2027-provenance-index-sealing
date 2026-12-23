@@ -1,0 +1,18 @@
+﻿{
+    "provenance-detailed-000001":  {
+                                       "index.plugins.index_state_management.policy_id":  null,
+                                       "index.opendistro.index_state_management.policy_id":  null,
+                                       "enabled":  null
+                                   },
+    "provenance-detailed-ep-6":  {
+                                     "index.plugins.index_state_management.policy_id":  null,
+                                     "index.opendistro.index_state_management.policy_id":  null,
+                                     "enabled":  null
+                                 },
+    "provenance-detailed-ep-4":  {
+                                     "index.plugins.index_state_management.policy_id":  null,
+                                     "index.opendistro.index_state_management.policy_id":  null,
+                                     "enabled":  null
+                                 },
+    "total_managed_indices":  0
+}

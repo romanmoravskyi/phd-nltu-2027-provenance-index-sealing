@@ -1,0 +1,7 @@
+# Host-networking overlay for compose.worker.yml; see compose.service.hostnet.yml.
+# The TaskManager binds TM_RPC_PORT, TM_DATA_PORT and TM_PROM_PORT on the machine and advertises TM_HOST,
+# as with bridge networking; the host entries for flink-jobmanager, kafka-broker and opensearch-node stay.
+services:
+  flink-taskmanager:
+    network_mode: host
+    ports: !reset []

@@ -1,0 +1,41 @@
+Provenance index sealing
+Copyright 2025-2026 Roman Moravskyi
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed as part of the Ananke/Genealog project
+(https://github.com/dmpalyvos/ananke).
+
+Original Ananke/Genealog components are Copyright 2018-2021 Dimitris Palyvos-Giannas
+and licensed under the Apache License 2.0. The 2018-2021 span reflects the GeneaLog
+(2018) and Ananke (PVLDB 14(3), 2021) publications; the Ananke repository's own LICENCE
+file carries the unfilled Apache-2.0 boilerplate copyright line with no holder or year
+recorded, so this year range and the author name above are taken from the papers, not
+from repository copyright headers.
+
+This software contains code derived from the Ananke/Genealog project,
+which is available under the Apache License 2.0.
+
+Derived files in this repository
+--------------------------------
+In src/jobs/episode-seal-job/src/main/java/org/romanmoravskyi/phd/usecases/storageprovenance/provenance/:
+  GraphAwareAccumulator.java
+In src/libs/phd-urd/src/main/java/org/romanmoravskyi/phd/provenance/:
+  Accumulator.java
+  UrdAccumulator.java
+  model/UrdData.java
+  strategy/ListAggregateStrategy.java
+  strategy/ProvenanceAggregateStrategy.java
+  tuple/BaseTuple.java
+  tuple/TimestampedTuple.java
+  tuple/TimestampedUIDTuple.java
+  tuple/UIDTuple.java
+  tuple/UrdTuple.java
+  tuple/UrdTupleType.java
+All of them were changed.
+
+Included library
+----------------
+src/libs/phd-urd is version 1.0.0 of phd-urd, the author's provenance library
+(https://github.com/romanmoravskyi/phd-urd, tag v1.0.0, Apache License 2.0). Its
+Java sources, pom.xml and NOTICE are included unchanged.

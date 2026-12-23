@@ -1,0 +1,18 @@
+# Queue of the cloud runs for the queue runner on the driver machine (deploy/multihost/hypercare/hypercare.py):
+# the method on 3 workers at parallelism 12 (3 runs) and on 1 worker at parallelism 4 (1 run).
+# Upload it with deploy/multihost/Initialize-Driver.ps1 -Queue <this file>.
+# The addresses are those the Terraform files in deploy/multihost/hetzner give the machines, and the paths are
+# those inside the driver container, where this repo is mounted at /work. If you rent other machine types, change
+# the three -*Machine labels: they go into the manifests and must say "dedicated" or "shared" vCPU.
+# These are counted runs: the checkout on the driver machine must have a clean tree. For a trial run add -Rehearsal.
+# To pin the exact code and jar, add to a "*" line:  -ExpectHarnessCommit <sha> -ExpectJarSha256 <sha256>
+# No checkpoint directory is passed: it stays local to each machine.
+
+* -Rig multihost -ServiceAddr 10.0.0.2 -ServiceDockerHost ssh://root@10.0.0.2 -AllWorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5 -HostNetwork
+* -ServiceMachine 'Hetzner CCX23 hel1, 4 dedicated vCPU' -WorkerMachine 'Hetzner CCX23 hel1, 4 dedicated vCPU' -DriverMachine 'Hetzner CPX42 hel1, 8 shared vCPU'
+* -Campaign episode-seal-cloud -Jar /work/src/jobs/episode-seal-job/target/episode-seal-job-2.0.0.jar
+
+c3-method-r1  -Scenario method -Minutes 13 -Reps 1 -FirstRep 1 -Slots 4 -WorkerAddrs 10.0.0.3,10.0.0.4,10.0.0.5 -WorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5
+c3-method-r2  -Scenario method -Minutes 13 -Reps 1 -FirstRep 2 -Slots 4 -WorkerAddrs 10.0.0.3,10.0.0.4,10.0.0.5 -WorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5
+c3-method-r3  -Scenario method -Minutes 13 -Reps 1 -FirstRep 3 -Slots 4 -WorkerAddrs 10.0.0.3,10.0.0.4,10.0.0.5 -WorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5
+c1-method-r1  -Scenario method -Minutes 13 -Reps 1 -FirstRep 1 -Slots 4 -WorkerAddrs 10.0.0.3 -WorkerDockerHosts ssh://root@10.0.0.3

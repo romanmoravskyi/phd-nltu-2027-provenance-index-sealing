@@ -1,0 +1,13 @@
+# pav2mh hypercare guard: one tick of the auto-destroy (hypercare.py guard).
+# Deletes the cluster machines at T + CLUSTER_TTL_MIN or when the run queue is finished, keeps the driver,
+# and deletes the driver at T + DRIVER_TTL_MIN or after the local machine confirmed a verified copy of the
+# results. Needs nothing else from the local machine. Config: /etc/pav2mh-hypercare/hypercare.env; token: /etc/pav2mh-hypercare/hcloud-token.
+[Unit]
+Description=pav2mh hypercare guard (auto-destroy of the Hetzner rig)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/pav2mh-hypercare/hypercare.py guard
+TimeoutStartSec=300

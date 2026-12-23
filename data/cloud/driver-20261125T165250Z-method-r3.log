@@ -1,0 +1,7 @@
+scenario=storage sensors=5000 rps=2500 minutes=13 anomalyOffsetMin=1 anomalyShare=0.3 anomalyMode=sustained bootstrap=10.0.0.2:9092
+RunId=20261125T165540Z, sensors=5000, totalDuration=00:13:00, targetRPS=2500, tick=2,000.00 ms, anomalies=1500 (start @ 00:01:00), anomalyMode=sustained, locations=100, sensorsPerLocation=50, locationsPerRegion=10, metadataUpdateEvery=5m, metadataUpdateShare=0.05
+LOADDRIVER_START 2026-11-25T16:55:40.482Z
+RunId=20261125T165540Z  TotalElapsed=00:13:00.0417940  produced=1955000  dropped=0
+LOADDRIVER_END 2026-11-25T17:08:40.470Z
+LOADDRIVER_DROPPED 0
+LOADDRIVER_METADATA produced=5500 versions=3

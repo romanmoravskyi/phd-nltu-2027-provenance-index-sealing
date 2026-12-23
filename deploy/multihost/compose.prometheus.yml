@@ -1,0 +1,41 @@
+# Multi-machine rig: Prometheus, scraping the JobManager and every TaskManager.
+#
+# The target list is the only difference from deploy/prometheus.yml of the single-machine stack: the
+# JobManager plus ${PROM_TM_TARGETS}, one host:port per TaskManager (port 9250+i for worker i).
+#
+# A compose project of its own (pav2mh-prometheus), so it can run on the service machine (the default) or on
+# the driver machine when the service machine is small. Either way it reaches the JobManager through the host
+# entry flink-jobmanager -> ${SERVICE_HOST_ENTRY}.
+#
+# The config is inline (configs.content), not a bind-mounted file: the harness may start this file on a remote
+# Docker engine (docker -H ssh://...), where a bind mount would resolve on the remote machine, which has no
+# checkout. Needs Docker Compose 2.23.1 or newer.
+#
+# Variables (set by Reset-MultiHostInfra.ps1, or by hand from multihost.env.example):
+#   SERVICE_HOST_ENTRY  IP of the service machine, or host-gateway on Docker Desktop
+#   PROM_TM_TARGETS     e.g. "10.0.0.3:9251, 10.0.0.4:9252, 10.0.0.5:9253"
+name: pav2mh-prometheus
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.13.1
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "flink-jobmanager:${SERVICE_HOST_ENTRY:?set SERVICE_HOST_ENTRY}"
+    configs:
+      - source: prometheus_config
+        target: /etc/prometheus/prometheus.yml
+
+configs:
+  prometheus_config:
+    content: |
+      global:
+        scrape_interval: 5s
+
+      scrape_configs:
+        - job_name: 'flink'
+          metrics_path: /metrics
+          static_configs:
+            - targets: [flink-jobmanager:9249, ${PROM_TM_TARGETS:?set PROM_TM_TARGETS}]

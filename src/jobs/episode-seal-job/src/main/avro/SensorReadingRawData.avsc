@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "SensorReadingRawData",
+  "namespace": "org.romanmoravskyi.phd.common.model",
+  "fields":  [
+    {
+      "name": "sensorId",
+      "type": "string"
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    },
+    {
+      "name": "value",
+      "type": "double"
+    }
+  ]
+}

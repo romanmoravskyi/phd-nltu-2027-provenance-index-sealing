@@ -1,0 +1,57 @@
+{
+  "t_ms": 1795624240012,
+  "total_hits": 13500,
+  "indices": [
+    {
+      "index": "provenance-detailed-000003",
+      "docs.count": "4500",
+      "docs.deleted": "0",
+      "store.size": "9829327",
+      "pri.store.size": "9829327"
+    },
+    {
+      "index": "provenance-detailed-000004",
+      "docs.count": "0",
+      "docs.deleted": "0",
+      "store.size": "208",
+      "pri.store.size": "208"
+    },
+    {
+      "index": "provenance-detailed-000001",
+      "docs.count": "3000",
+      "docs.deleted": "0",
+      "store.size": "6551285",
+      "pri.store.size": "6551285"
+    },
+    {
+      "index": "provenance-detailed-000002",
+      "docs.count": "6000",
+      "docs.deleted": "0",
+      "store.size": "13093712",
+      "pri.store.size": "13093712"
+    }
+  ],
+  "groups": [
+    {
+      "index": "provenance-detailed-000002",
+      "seq": 4,
+      "count": 6000,
+      "min_window_end": 1795623598474.0,
+      "max_window_end": 1795623778466.0
+    },
+    {
+      "index": "provenance-detailed-000003",
+      "seq": 6,
+      "count": 4500,
+      "min_window_end": 1795623958443.0,
+      "max_window_end": 1795624078434.0
+    },
+    {
+      "index": "provenance-detailed-000001",
+      "seq": 2,
+      "count": 3000,
+      "min_window_end": 1795623478479.0,
+      "max_window_end": 1795623538487.0
+    }
+  ]
+}

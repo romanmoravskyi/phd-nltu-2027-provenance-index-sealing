@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "SensorMetadata",
+  "namespace": "org.romanmoravskyi.phd.usecases.storageprovenance.model",
+  "fields": [
+    { "name": "sensorId", "type": "string" },
+    { "name": "sensorType", "type": "string" },
+    { "name": "manufacturer", "type": "string" },
+    { "name": "unit", "type": "string" },
+    { "name": "samplingHz", "type": "double" },
+    { "name": "calibrationOffset", "type": "double" },
+    { "name": "firmwareVersion", "type": "string" },
+    { "name": "updatedAt", "type": "long" },
+    { "name": "locationBlock", "type": {
+        "type": "record",
+        "name": "LocationBlock",
+        "fields": [
+          { "name": "locationId", "type": "string" },
+          { "name": "locationName", "type": "string" },
+          { "name": "region", "type": "string" },
+          { "name": "facilityType", "type": "string" },
+          { "name": "geohash", "type": "string" }
+        ]
+      }
+    }
+  ]
+}

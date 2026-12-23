@@ -1,0 +1,30 @@
+# Java, Maven
+target/
+*.jar
+*.class
+dependency-reduced-pom.xml
+
+# .NET
+bin/
+obj/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE and operating system
+.idea/
+*.iml
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
+
+# Logs and the output of new runs
+*.log
+logs/
+/results/
+
+# The published data hold log files too
+!/data/**

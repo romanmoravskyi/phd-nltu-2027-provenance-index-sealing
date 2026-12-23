@@ -1,0 +1,6 @@
+{
+  "persistent": {
+    "plugins.index_state_management.job_interval": 1,
+    "plugins.index_state_management.jitter": 0.0
+  }
+}

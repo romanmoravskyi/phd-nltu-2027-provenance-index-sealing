@@ -1,0 +1,29 @@
+{
+  "index_patterns": ["sensor-readings.anomaly.provenance"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "sensorId":       { "type": "keyword" },
+        "alertId":        { "type": "keyword" },
+        "timestamp":      { "type": "date", "format": "epoch_millis" },
+        "provenanceType": { "type": "keyword" },
+        "tupleCount":     { "type": "integer" },
+        "detailedProvenance": {
+          "type": "nested",
+          "properties": {
+            "timestamp": { "type": "date", "format": "epoch_millis" },
+            "value":     { "type": "long" }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Per-alert provenance log in one index. The stack reset creates the index, but the episode-seal job writes its provenance to the provenance-* indices, so it stays empty in these experiments. provenanceType is the active level (DETAILED, SUMMARY or NONE); detailedProvenance holds the lineage tuples for DETAILED, tupleCount is the count for DETAILED and SUMMARY. timestamp is epoch millis, mapped as date/epoch_millis."
+  }
+}

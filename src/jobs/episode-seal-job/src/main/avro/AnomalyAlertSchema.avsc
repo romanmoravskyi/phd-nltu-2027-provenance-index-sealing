@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "AnomalyAlert",
+  "namespace": "org.romanmoravskyi.phd.common.model",
+  "fields":  [
+    {
+      "name": "alertId",
+      "type": "string"
+    },
+    {
+      "name": "sensorId",
+      "type": "string"
+    }
+  ]
+}

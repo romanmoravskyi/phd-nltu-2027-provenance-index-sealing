@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored). The API token never goes here: see Set-HcloudToken.ps1.
+admin_cidrs  = ["203.0.113.7/32"] # your public IP address
+ssh_key_name = "my-ssh-key"       # name of your SSH key in the Hetzner Cloud project
+
+# Defaults, shown for reference:
+# location       = "hel1"
+# worker_count   = 3          # 1, 2 or 3 workers = parallelism 4, 8 or 12
+# worker_type    = "ccx23"
+# service_type   = "ccx23"
+# driver_type    = "cpx42"
+# kafka_separate = false      # true adds a CCX13 for Kafka + ZooKeeper (18 dedicated vCPU in total)

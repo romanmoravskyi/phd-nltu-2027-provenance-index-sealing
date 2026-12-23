@@ -1,0 +1,47 @@
+# Multi-machine rig: Kafka and ZooKeeper.
+#
+#   * A compose project of its own (pav2mh-kafka): it runs on the service machine by default and can move to
+#     an extra machine when the service machine is saturated. No other container talks to Kafka inside a
+#     Docker network, so the split costs nothing.
+#   * The outer listener is advertised on ${KAFKA_ADVERTISED_ADDR}:9092, the address the driver's load
+#     generator uses.
+#   * The inner listener 29092 is published too. The job connects to kafka-broker:29092, and every worker
+#     maps the name kafka-broker to this machine with a host entry (compose.worker.yml, KAFKA_HOST_ENTRY), so
+#     the advertised inner address resolves there.
+#   * log.segment.delete.delay.ms = 1000: Kafka removes the files of a deleted topic after 1 s instead of
+#     the default 60 s. Deleting and recreating a topic stays safe, because the old directories are already
+#     renamed and out of the log. The reset removes the containers with their volumes, so the runs of this
+#     repository do not depend on the value; it is kept as it was in the published runs.
+#
+# Variables (set by Reset-MultiHostInfra.ps1, or by hand from multihost.env.example):
+#   KAFKA_ADVERTISED_ADDR  address the driver uses to reach this machine
+name: pav2mh-kafka
+
+services:
+  kafka-zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: kafka-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka-broker:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: kafka-broker
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    depends_on:
+      - kafka-zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'kafka-zookeeper:2181'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${KAFKA_ADVERTISED_ADDR:?set KAFKA_ADVERTISED_ADDR}:9092,PLAINTEXT_INTERNAL://kafka-broker:29092
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_LOG_SEGMENT_DELETE_DELAY_MS: 1000
+

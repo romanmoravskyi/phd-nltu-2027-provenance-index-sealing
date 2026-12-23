@@ -1,0 +1,160 @@
+﻿{
+    "vertices":  [
+                     {
+                         "id":  "3b8db46d9414b2175809cf962cdbe656",
+                         "name":  "Source: readings-kafka-source -\u003e sensor-reading-map-function",
+                         "parallelism":  8
+                     },
+                     {
+                         "id":  "cac11a1a703c4c803f02205e3d1b6df2",
+                         "name":  "Source: metadata-kafka-source -\u003e sensor-metadata-map-function",
+                         "parallelism":  8
+                     },
+                     {
+                         "id":  "43bcd94d20b75de8cdd832f05fe3151c",
+                         "name":  "Source: provenance-control-source -\u003e storage-lifecycle-coordinator -\u003e Sink: storage-lifecycle-coordinator-sink",
+                         "parallelism":  1
+                     },
+                     {
+                         "id":  "958dde041e9ffbc03a263816c81a2cdc",
+                         "name":  "sensor-reading-metadata-join-function",
+                         "parallelism":  8
+                     },
+                     {
+                         "id":  "2f7c00c0d4a1df4b6c6b7e13c051df27",
+                         "name":  "episode-control-operator",
+                         "parallelism":  8
+                     },
+                     {
+                         "id":  "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+                         "name":  "sensor-reading-anomaly-process-window-function -\u003e anomaly-detection-result-process-function -\u003e (episode-router -\u003e tiered-provenance-opensearch-sink: Writer, anomaly-alert-kafka-sink: Writer -\u003e anomaly-alert-kafka-sink: Committer, aggregated-results-opensearch-sink: Writer)",
+                         "parallelism":  8
+                     },
+                     {
+                         "id":  "461c636fad261bf658cf137df76a9fc2",
+                         "name":  "episode-sealer -\u003e Sink: episode-sealer-sink",
+                         "parallelism":  1
+                     }
+                 ],
+    "plan":  {
+                 "jid":  "0973bfe713626e0cfbc82b5c7c19023f",
+                 "name":  "URD-episode-seal-20261125T181645Z-backlog-r1",
+                 "type":  "STREAMING",
+                 "nodes":  [
+                               {
+                                   "id":  "461c636fad261bf658cf137df76a9fc2",
+                                   "parallelism":  1,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "episode-sealer\u003cbr/\u003e+- Sink: episode-sealer-sink\u003cbr/\u003e",
+                                   "inputs":  [
+                                                  {
+                                                      "num":  0,
+                                                      "id":  "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+                                                      "ship_strategy":  "REBALANCE",
+                                                      "exchange":  "pipelined_bounded"
+                                                  }
+                                              ],
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+                                   "parallelism":  8,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "Window(TumblingProcessingTimeWindows(60000), ProcessingTimeTrigger, SensorReadingAnomalyDetectionAggregateFunction, PassThroughWindowFunction)\u003cbr/\u003e+- anomaly-detection-result-process-function\u003cbr/\u003e   :- episode-router\u003cbr/\u003e   :  +- tiered-provenance-opensearch-sink: Writer\u003cbr/\u003e   :- anomaly-alert-kafka-sink: Writer\u003cbr/\u003e   :  +- anomaly-alert-kafka-sink: Committer\u003cbr/\u003e   +- aggregated-results-opensearch-sink: Writer\u003cbr/\u003e",
+                                   "inputs":  [
+                                                  {
+                                                      "num":  0,
+                                                      "id":  "2f7c00c0d4a1df4b6c6b7e13c051df27",
+                                                      "ship_strategy":  "HASH",
+                                                      "exchange":  "pipelined_bounded"
+                                                  }
+                                              ],
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "2f7c00c0d4a1df4b6c6b7e13c051df27",
+                                   "parallelism":  8,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "episode-control-operator\u003cbr/\u003e",
+                                   "inputs":  [
+                                                  {
+                                                      "num":  0,
+                                                      "id":  "958dde041e9ffbc03a263816c81a2cdc",
+                                                      "ship_strategy":  "FORWARD",
+                                                      "exchange":  "pipelined_bounded"
+                                                  },
+                                                  {
+                                                      "num":  1,
+                                                      "id":  "43bcd94d20b75de8cdd832f05fe3151c",
+                                                      "ship_strategy":  "BROADCAST",
+                                                      "exchange":  "pipelined_bounded"
+                                                  }
+                                              ],
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "958dde041e9ffbc03a263816c81a2cdc",
+                                   "parallelism":  8,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "sensor-reading-metadata-join-function\u003cbr/\u003e",
+                                   "inputs":  [
+                                                  {
+                                                      "num":  0,
+                                                      "id":  "3b8db46d9414b2175809cf962cdbe656",
+                                                      "ship_strategy":  "HASH",
+                                                      "exchange":  "pipelined_bounded"
+                                                  },
+                                                  {
+                                                      "num":  1,
+                                                      "id":  "cac11a1a703c4c803f02205e3d1b6df2",
+                                                      "ship_strategy":  "HASH",
+                                                      "exchange":  "pipelined_bounded"
+                                                  }
+                                              ],
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "3b8db46d9414b2175809cf962cdbe656",
+                                   "parallelism":  8,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "Source: readings-kafka-source\u003cbr/\u003e+- sensor-reading-map-function\u003cbr/\u003e",
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "cac11a1a703c4c803f02205e3d1b6df2",
+                                   "parallelism":  8,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "Source: metadata-kafka-source\u003cbr/\u003e+- sensor-metadata-map-function\u003cbr/\u003e",
+                                   "optimizer_properties":  {
+
+                                                            }
+                               },
+                               {
+                                   "id":  "43bcd94d20b75de8cdd832f05fe3151c",
+                                   "parallelism":  1,
+                                   "operator":  "",
+                                   "operator_strategy":  "",
+                                   "description":  "Source: provenance-control-source\u003cbr/\u003e+- storage-lifecycle-coordinator\u003cbr/\u003e   +- Sink: storage-lifecycle-coordinator-sink\u003cbr/\u003e",
+                                   "optimizer_properties":  {
+
+                                                            }
+                               }
+                           ]
+             }
+}

@@ -1,0 +1,5 @@
+run_id,scenario,gate,rig,harness_commit,valid,validity_reasons,verdict,verdict_reasons,episodes,completeness_pct,foreign_docs,indices_per_episode,writable_after_last_write_s,change_to_block_s,sealed_within_bound,job_failures,rejected_writes,late_writes,delete_share_pct,delete_docs_deleted,delete_foreign,checkpoint_max_ms,checkpoints_completed,notes
+20261125T161246Z-method-r1,method,method,multihost,7b1f4ff,True,,pass,,3,100.0 | 100.0 | 100.0,0 | 0 | 0,1 | 1 | 1,6.0 | 6.0 | 4.999,36.962 | 8.96 | 61.948,True | True | True,0,0,0,100.0,0,0,495,225,
+20261125T163250Z-method-r2,method,method,multihost,7b1f4ff,True,,pass,,3,100.0 | 100.0 | 100.0,0 | 0 | 0,1 | 1 | 1,4.001 | 4.0 | 2.999,34.947 | 6.939 | 59.942,True | True | True,0,0,0,100.0,0,0,508,224,
+20261125T165250Z-method-r3,method,method,multihost,7b1f4ff,True,,pass,,3,100.0 | 100.0 | 100.0,0 | 0 | 0,1 | 1 | 1,2.001 | 3.0 | 2.0,33.938 | 5.922 | 57.925,True | True | True,0,0,0,100.0,0,0,515,222,
+20261125T171250Z-method-r1,method,method,multihost,7b1f4ff,True,,pass,,3,100.0 | 100.0 | 100.0,0 | 0 | 0,1 | 1 | 1,5.0 | 5.001 | 5.001,36.915 | 8.0 | 60.943,True | True | True,0,0,0,100.0,0,0,1016,224,

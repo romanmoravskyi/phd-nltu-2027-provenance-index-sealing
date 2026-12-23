@@ -1,0 +1,15 @@
+URD: Runtime Data-Provenance Control Framework
+Copyright 2025 Roman Moravskyi
+
+This product includes software developed as part of the Ananke/Genealog project
+(https://github.com/dmpalyvos/ananke).
+
+Original Ananke/Genealog components are Copyright 2018-2021 Dimitris Palyvos-Giannas
+and licensed under the Apache License 2.0. The 2018-2021 span reflects the GeneaLog
+(2018) and Ananke (PVLDB 14(3), 2021) publications; the Ananke repository's own LICENCE
+file carries the unfilled Apache-2.0 boilerplate copyright line with no holder or year
+recorded, so this year range and the author name above are taken from the papers, not
+from repository copyright headers.
+
+This software contains code derived from the Ananke/Genealog project,
+which is available under the Apache License 2.0.

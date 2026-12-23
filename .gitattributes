@@ -1,0 +1,5 @@
+# The run manifests hold the SHA-256 of three JSON files of deploy/ and experiments/, taken with LF line ends.
+* text=auto eol=lf
+
+# Raw data and its checksums: byte for byte, never converted. This rule has to stay the last one.
+data/** -text !eol

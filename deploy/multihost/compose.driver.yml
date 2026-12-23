@@ -1,0 +1,45 @@
+# Multi-machine rig: the driver machine (load generator and harness, the machine you log in to).
+#
+# One container holds .NET 8, PowerShell 7, Python 3, the Docker CLI and an SSH client (driver.Dockerfile).
+# It mounts this repository at /work, so the harness finds the load driver, the OpenSearch templates and the
+# job jar there and writes its output to /work/results.
+#
+# Run the harness inside it, for example:
+#   docker compose -f deploy/multihost/compose.driver.yml run --rm driver \
+#     -File /work/experiments/episode-seal/Run-EpisodeSeal.ps1 -Rig multihost ...
+#
+# Variables:
+#   WORK_ROOT     the checkout of this repository; default: two levels above this file's folder
+#   SSH_DIR       directory with the key for the ssh:// Docker hosts; default ~/.ssh
+#   DOCKER_SOCK   local Docker socket; mounted so that the harness can also drive the local engine
+#                 (Prometheus on the driver machine, or a test with every role on one machine)
+#
+# Bridge networking is enough: the driver only makes outbound connections (Kafka 9092, OpenSearch 9200,
+# Flink REST 8081, SSH to every machine). The extra host entry lets a test on Docker Desktop
+# reach the published ports through host.docker.internal; on a Linux machine it does no harm.
+name: pav2mh-driver
+
+services:
+  driver:
+    build:
+      context: .
+      dockerfile: driver.Dockerfile
+    image: pav2mh-driver:local
+    working_dir: /work
+    volumes:
+      - "${WORK_ROOT:-../..}:/work"
+      - "${SSH_DIR:-~/.ssh}:/root/.ssh-host:ro"
+      - "${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock"
+      - nuget-cache:/root/.nuget/packages
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # ssh refuses a key whose file mode is too open; the bind mount keeps the host's modes, so the
+      # harness copies /root/.ssh-host to /root/.ssh with 0600 before the first ssh:// call.
+      PAV2MH_SSH_SOURCE: /root/.ssh-host
+    stdin_open: true
+    tty: true
+
+volumes:
+  nuget-cache:

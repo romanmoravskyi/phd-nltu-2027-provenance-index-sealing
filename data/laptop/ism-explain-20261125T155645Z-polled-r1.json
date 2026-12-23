@@ -1,0 +1,193 @@
+﻿{
+    "provenance-detailed-000005":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000005",
+                                       "index_uuid":  "bHkFtSmETu-x2q3D5gT5og",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000006",
+                                       "index_creation_date":  1795622717258,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000006":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000006",
+                                       "index_uuid":  "BKXkppElQRmt1ezY2bKUDw",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000007",
+                                       "index_creation_date":  1795622837379,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000004":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000004",
+                                       "index_uuid":  "5FZDVLa1SIu8VNPpsbp3RQ",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000005",
+                                       "index_creation_date":  1795622597125,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000001":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000001",
+                                       "index_uuid":  "wnFi8pTtQBml6FaLMmjvnA",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000002",
+                                       "index_creation_date":  1795622236067,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000002":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000002",
+                                       "index_uuid":  "uzQ_ghF6ShOHRQOn4KHrqQ",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000003",
+                                       "index_creation_date":  1795622356853,
+                                       "policy_completed":  true,
+                                       "enabled":  false
+                                   },
+    "provenance-detailed-000010":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000010",
+                                       "index_uuid":  "xjZtGiAnSfS7eLNVYG0CxQ",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "index_creation_date":  1795623317898,
+                                       "state":  {
+                                                     "name":  "hot",
+                                                     "start_time":  1795623377941
+                                                 },
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Successfully initialized policy: episode-seal-polled"
+                                                },
+                                       "enabled":  true
+                                   },
+    "provenance-detailed-000009":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000009",
+                                       "index_uuid":  "MbgAibjpSneNj3J3I7AD0w",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000010",
+                                       "index_creation_date":  1795623197752,
+                                       "transition_to":  "warm",
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Transitioning to warm [index=provenance-detailed-000009]"
+                                                },
+                                       "enabled":  true
+                                   },
+    "provenance-detailed-000007":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000007",
+                                       "index_uuid":  "2U1UcpHMT--IIuh0hB3K6g",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000008",
+                                       "index_creation_date":  1795622957493,
+                                       "state":  {
+                                                     "name":  "warm",
+                                                     "start_time":  1795623197531
+                                                 },
+                                       "action":  {
+                                                      "name":  "read_only",
+                                                      "start_time":  1795623377531,
+                                                      "index":  1,
+                                                      "failed":  false,
+                                                      "consumed_retries":  0,
+                                                      "last_retry_time":  0
+                                                  },
+                                       "step":  {
+                                                    "name":  "set_read_only",
+                                                    "start_time":  1795623377531,
+                                                    "step_status":  "completed"
+                                                },
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Successfully set index to read-only [index=provenance-detailed-000007]"
+                                                },
+                                       "enabled":  true
+                                   },
+    "provenance-detailed-000008":  {
+                                       "index.plugins.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index.opendistro.index_state_management.policy_id":  "episode-seal-polled",
+                                       "index":  "provenance-detailed-000008",
+                                       "index_uuid":  "69ENsdcdSymhCd8MxOvN0A",
+                                       "policy_id":  "episode-seal-polled",
+                                       "policy_seq_no":  0,
+                                       "policy_primary_term":  1,
+                                       "rolled_over":  true,
+                                       "rolled_over_index_name":  "provenance-detailed-000009",
+                                       "index_creation_date":  1795623077635,
+                                       "state":  {
+                                                     "name":  "warm",
+                                                     "start_time":  1795623317672
+                                                 },
+                                       "action":  {
+                                                      "name":  "force_merge",
+                                                      "start_time":  1795623317672,
+                                                      "index":  0,
+                                                      "failed":  false,
+                                                      "consumed_retries":  0,
+                                                      "last_retry_time":  0,
+                                                      "action_properties":  {
+                                                                                "max_num_segments":  1
+                                                                            }
+                                                  },
+                                       "step":  {
+                                                    "name":  "attempt_call_force_merge",
+                                                    "start_time":  1795623377671,
+                                                    "step_status":  "completed"
+                                                },
+                                       "retry_info":  {
+                                                          "failed":  false,
+                                                          "consumed_retries":  0
+                                                      },
+                                       "info":  {
+                                                    "message":  "Successfully completed force merge [index=provenance-detailed-000008]"
+                                                },
+                                       "enabled":  true
+                                   },
+    "total_managed_indices":  9
+}

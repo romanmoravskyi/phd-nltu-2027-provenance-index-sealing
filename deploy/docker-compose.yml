@@ -1,0 +1,171 @@
+# Single-machine stack of the experiments: Kafka, one OpenSearch node, one Flink JobManager, one TaskManager of
+# 8 slots, Prometheus. Run-EpisodeSeal.ps1 resets and starts the services it needs by itself. kafka-ui and
+# opensearch-dashboards are optional web pages for looking around. This command starts everything, with them:
+#   docker compose -f deploy/docker-compose.yml up -d
+# Nothing here asks for a password: OpenSearch runs without its security plugin, and Flink runs any jar it is sent.
+# So every port is bound to 127.0.0.1 and can be reached only from this machine. The published runs had the same ports
+# open on all interfaces. The scripts use 127.0.0.1, not localhost, which can mean the IPv6 address first.
+# Flink: the keys state.backend.rocksdb.memory.managed and state.backend.rocksdb.localdir are not in the Flink
+# configuration that the run manifests record (flink_config), so they probably have no effect. They stay as in the
+# published runs.
+name: provenance-index-sealing
+
+services:
+  idxseal-kafka-zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: idxseal-kafka-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  idxseal-kafka-broker:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: idxseal-kafka-broker
+    ports:
+      - "127.0.0.1:9112:9112"
+      - "127.0.0.1:9113:9113"
+    depends_on:
+      - idxseal-kafka-zookeeper
+    # The listener PLAINTEXT_LOCAL (phd.local:9113) is unused here: nothing in this repository connects to it, and
+    # no hosts entry is needed. It is kept so that the broker is configured as in the published runs.
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: idxseal-kafka-zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT,PLAINTEXT_LOCAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://127.0.0.1:9112,PLAINTEXT_INTERNAL://idxseal-kafka-broker:29092,PLAINTEXT_LOCAL://phd.local:9113
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+  idxseal-kafka-ui:
+    # The file had no tag at the time of the published runs, and those runs did not start this service.
+    # v0.7.2 is the last release of this image.
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: idxseal-kafka-ui
+    ports:
+      - "127.0.0.1:8100:8080"
+    depends_on:
+      - idxseal-kafka-broker
+    environment:
+      KAFKA_CLUSTERS_0_NAME: idxseal-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: idxseal-kafka-broker:29092
+
+  idxseal-opensearch-node:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: idxseal-opensearch-node
+    environment:
+      - cluster.name=idxseal-opensearch-cluster
+      - node.name=idxseal-opensearch-node
+      - discovery.seed_hosts=idxseal-opensearch-node
+      - cluster.initial_master_nodes=idxseal-opensearch-node
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - "DISABLE_INSTALL_DEMO_CONFIG=true"
+      - "DISABLE_SECURITY_PLUGIN=true"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - idxseal-opensearch-data:/usr/share/opensearch/data
+    ports:
+      - "127.0.0.1:9220:9200"
+      - "127.0.0.1:9620:9600"
+
+  idxseal-opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.15.0
+    container_name: idxseal-opensearch-dashboards
+    ports:
+      - "127.0.0.1:5621:5601"
+    depends_on:
+      - idxseal-opensearch-node
+    environment:
+      - 'OPENSEARCH_HOSTS=["http://idxseal-opensearch-node:9200"]'
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+
+  # One-shot: the named volume mounts at /data/flink owned by root, but Flink runs as user flink, so it could
+  # not create the checkpoint (or RocksDB) directories there. Same image, runs as root, exits.
+  idxseal-flink-volume-init:
+    image: flink:1.19.1-scala_2.12-java17
+    container_name: idxseal-flink-volume-init
+    user: root
+    entrypoint: ["sh", "-c", "mkdir -p /data/flink/checkpoints /data/flink/rocksdb && chown -R flink:flink /data/flink"]
+    volumes:
+      - idxseal-flink-checkpoints:/data/flink
+
+  idxseal-flink-jobmanager:
+    image: flink:1.19.1-scala_2.12-java17
+    container_name: idxseal-flink-jobmanager
+    command: jobmanager
+    depends_on:
+      idxseal-flink-volume-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8101:8081"
+      - "127.0.0.1:9269:9249"
+    volumes:
+      - idxseal-flink-checkpoints:/data/flink
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: idxseal-flink-jobmanager
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: 9249
+        # Shared volume: a TaskManager restored after a kill must read the
+        # state files that the JobManager and the killed TaskManager process wrote; container-local /tmp loses them.
+        state.checkpoints.dir: file:///data/flink/checkpoints
+        state.savepoints.dir: file:///tmp/flink-savepoints
+        state.backend: rocksdb
+        state.backend.rocksdb.memory.managed: true
+        state.backend.rocksdb.localdir: /data/flink/rocksdb
+
+  idxseal-flink-taskmanager:
+    image: flink:1.19.1-scala_2.12-java17
+    container_name: idxseal-flink-taskmanager
+    depends_on:
+      idxseal-flink-volume-init:
+        condition: service_completed_successfully
+      idxseal-flink-jobmanager:
+        condition: service_started
+    command: taskmanager
+    cpus: "4.0"
+    mem_limit: "4g"
+    ports:
+      - "127.0.0.1:9270:9250"
+    volumes:
+      - idxseal-flink-checkpoints:/data/flink
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: idxseal-flink-jobmanager
+        taskmanager.numberOfTaskSlots: 8
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: 9250
+        taskmanager.memory.process.size: 3g
+        taskmanager.memory.managed.fraction: 0.35
+        # Shared volume: a TaskManager restored after a kill must read the
+        # state files that the JobManager and the killed TaskManager process wrote; container-local /tmp loses them.
+        state.checkpoints.dir: file:///data/flink/checkpoints
+        state.savepoints.dir: file:///tmp/flink-savepoints
+        state.backend: rocksdb
+        state.backend.rocksdb.memory.managed: true
+        state.backend.rocksdb.localdir: /data/flink/rocksdb
+
+  idxseal-prometheus:
+    # The published runs used prom/prometheus:latest and did not record the exact version. v3.13.1 is the image
+    # that "latest" stood for in the image cache of the machine of the single-machine runs (same digest).
+    image: prom/prometheus:v3.13.1
+    container_name: idxseal-prometheus
+    ports:
+      - "127.0.0.1:9110:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - idxseal-flink-jobmanager
+      - idxseal-flink-taskmanager
+
+volumes:
+  idxseal-opensearch-data:
+  idxseal-flink-checkpoints:

@@ -1,0 +1,18 @@
+# Example run queue for hypercare. Copy, edit, and pass to deploy/multihost/Initialize-Driver.ps1 -Queue <file>;
+# on the driver it lives at /var/lib/pav2mh-hypercare/queue.txt. The queue of the published cloud runs is
+# experiments/episode-seal/queue.cloud.txt.
+#
+# One run per line: <id> <harness arguments>. Lines starting with "*" hold arguments every run gets.
+# Every run says -Reps 1 -FirstRep <k>. Runs go in file order; a finished run is never run again; a void
+# run (cut off by a crash or reboot, or a harness error) runs once more. Runs may be appended while the
+# queue works; never reorder or rename a run that has started.
+#
+# The harness writes to /work/results/<Campaign>/ in the driver container, which is
+# /root/phd-nltu-2027-provenance-index-sealing/results/<Campaign>/ on the driver; Watch-Rig.ps1 copies it.
+
+* -Rig multihost -ServiceAddr 10.0.0.2 -ServiceDockerHost ssh://root@10.0.0.2 -AllWorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5 -HostNetwork
+* -ServiceMachine 'Hetzner CCX23 hel1, 4 dedicated vCPU' -WorkerMachine 'Hetzner CCX23 hel1, 4 dedicated vCPU' -DriverMachine 'Hetzner CPX42 hel1, 8 shared vCPU'
+* -Campaign my-episode-seal-cloud
+
+w3-method   -Scenario method -Minutes 13 -Reps 1 -FirstRep 1 -WorkerAddrs 10.0.0.3,10.0.0.4,10.0.0.5 -WorkerDockerHosts ssh://root@10.0.0.3,ssh://root@10.0.0.4,ssh://root@10.0.0.5
+w1-method   -Scenario method -Minutes 13 -Reps 1 -FirstRep 1 -WorkerAddrs 10.0.0.3 -WorkerDockerHosts ssh://root@10.0.0.3

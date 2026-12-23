@@ -1,0 +1,6 @@
+# Host-networking overlay for compose.driver.yml. Needed only when every role runs on one Docker engine in
+# host mode (a test on one machine): the driver container must then share that network stack too, and every
+# address is 127.0.0.1. On the cloud driver machine the harness can run in this container with or without it.
+services:
+  driver:
+    network_mode: host

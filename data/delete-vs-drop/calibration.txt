@@ -1,0 +1,7 @@
+Size calibration, 2026-12-01, before the counted runs: episodeSeq 2 alone (3000 docs) in one index, refresh + flush,
+force merge to 1 segment, _cat/indices store.size in bytes. Target: provenance-detailed-000001 of the 2026-11-25
+laptop run, 6578041 bytes for 3000 docs (delete-20261125T153651Z-method-r1.json, indices_before).
+readings_per_doc=20: docs.count 3000, store.size 4759324, segments 1
+readings_per_doc=40: docs.count 3000, store.size 8328696, segments 1
+readings_per_doc=30: docs.count 3000, store.size 6533638, segments 1   <- used for the counted runs
+(Lines for 20 and 40 copied from the console; the run for 30 was written by tee.)

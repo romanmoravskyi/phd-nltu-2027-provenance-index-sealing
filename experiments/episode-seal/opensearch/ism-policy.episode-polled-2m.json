@@ -1,0 +1,28 @@
+{
+  "policy": {
+    "description": "Episode-seal experiment, polled baseline (plan v3 section 3, row Polled policy: age 2 min, 1 min poll, no jitter; warm state merges and sets read-only). Copy of the frozen Study 3 experiment policy (phd-adaptive-provenance deploy/opensearch/study3/ism-policy.provenance-experiment.json) with min_index_age 10m replaced by 2m; the 1 GB size condition, the min_rollover_age 0m transition and the warm state (force_merge to 1 segment, read_only) are unchanged. The 1 min poll with no jitter is the cluster setting of the frozen cluster-settings.experiment.json. Attaches to provenance-detailed-* only.",
+    "default_state": "hot",
+    "states": [
+      {
+        "name": "hot",
+        "actions": [
+          { "rollover": { "min_index_age": "2m", "min_size": "1gb" } }
+        ],
+        "transitions": [
+          { "state_name": "warm", "conditions": { "min_rollover_age": "0m" } }
+        ]
+      },
+      {
+        "name": "warm",
+        "actions": [
+          { "force_merge": { "max_num_segments": 1 } },
+          { "read_only": {} }
+        ]
+      }
+    ],
+    "ism_template": {
+      "index_patterns": ["provenance-detailed-*"],
+      "priority": 100
+    }
+  }
+}

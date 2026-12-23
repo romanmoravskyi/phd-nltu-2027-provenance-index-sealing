@@ -1,0 +1,14 @@
+# Host-networking overlay for compose.kafka.yml; see compose.service.hostnet.yml.
+# The broker reaches ZooKeeper and its own inner listener (kafka-broker:29092, also the inter-broker
+# listener) on the same machine. Ports bound on the machine: 2181 and 8080 (ZooKeeper client and admin),
+# 9092 and 29092 (broker).
+services:
+  kafka-zookeeper:
+    network_mode: host
+
+  kafka-broker:
+    network_mode: host
+    ports: !reset []
+    extra_hosts:
+      - "kafka-zookeeper:127.0.0.1"
+      - "kafka-broker:127.0.0.1"

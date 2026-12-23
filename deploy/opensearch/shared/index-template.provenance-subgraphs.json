@@ -1,0 +1,28 @@
+{
+  "index_patterns": ["provenance-subgraphs-*"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "subgraphId":      { "type": "keyword" },
+        "locationId":      { "type": "keyword" },
+        "locationName":    { "type": "keyword" },
+        "region":          { "type": "keyword" },
+        "facilityType":    { "type": "keyword" },
+        "geohash":         { "type": "keyword" },
+        "firmwareVersion": { "type": "keyword" },
+        "updatedAt":       { "type": "date", "format": "epoch_millis" },
+        "metadataUid":     { "type": "keyword" }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Store of the shared location and metadata blocks: _id = SHA-256 of the canonical serialized block, written by EpisodeRouterOperator when the block is not in its deduplication cache, overwritten with the same content on a re-write after cache eviction. It has no plugins.index_state_management.rollover_alias setting, and no ISM policy of this repository matches provenance-subgraphs-*: the index must never roll over (the same _id must always land in the same physical index) and must never become read-only (re-writes after cache eviction must keep succeeding). The provenance-subgraphs-write alias is assigned when the bootstrap index is created."
+  }
+}

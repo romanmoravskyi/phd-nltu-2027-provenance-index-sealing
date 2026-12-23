@@ -1,0 +1,57 @@
+﻿{
+    "t_ms":  1795626880031,
+    "total_hits":  13500,
+    "indices":  [
+                    {
+                        "index":  "provenance-detailed-000003",
+                        "docs.count":  "4500",
+                        "docs.deleted":  "0",
+                        "store.size":  "9889155",
+                        "pri.store.size":  "9889155"
+                    },
+                    {
+                        "index":  "provenance-detailed-000004",
+                        "docs.count":  "0",
+                        "docs.deleted":  "0",
+                        "store.size":  "208",
+                        "pri.store.size":  "208"
+                    },
+                    {
+                        "index":  "provenance-detailed-000001",
+                        "docs.count":  "3000",
+                        "docs.deleted":  "0",
+                        "store.size":  "6592186",
+                        "pri.store.size":  "6592186"
+                    },
+                    {
+                        "index":  "provenance-detailed-000002",
+                        "docs.count":  "6000",
+                        "docs.deleted":  "0",
+                        "store.size":  "13197560",
+                        "pri.store.size":  "13197560"
+                    }
+                ],
+    "groups":  [
+                   {
+                       "index":  "provenance-detailed-000002",
+                       "seq":  4,
+                       "count":  6000,
+                       "min_window_end":  1795626238976,
+                       "max_window_end":  1795626419767
+                   },
+                   {
+                       "index":  "provenance-detailed-000003",
+                       "seq":  6,
+                       "count":  4500,
+                       "min_window_end":  1795626598536,
+                       "max_window_end":  1795626719011
+                   },
+                   {
+                       "index":  "provenance-detailed-000001",
+                       "seq":  2,
+                       "count":  3000,
+                       "min_window_end":  1795626118456,
+                       "max_window_end":  1795626178735
+                   }
+               ]
+}

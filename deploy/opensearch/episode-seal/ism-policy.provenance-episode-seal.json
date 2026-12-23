@@ -1,0 +1,46 @@
+{
+  "policy": {
+    "description": "Episode-seal build, the method's policy (plan v2 section 2 item h; 2026-11-25). Copied from the frozen phd-adaptive-provenance deploy/opensearch/study3/ism-policy.provenance-experiment.json with the age condition (min_index_age 10m) removed from the hot rollover; the 1 GB size condition stays as the fallback for a long episode. The warm state is unchanged: after any rollover (the job's or the size fallback's) ISM force-merges to 1 segment and sets read_only. Auto-attaches to provenance-detailed-* and provenance-summary-*; never to provenance-subgraphs-*. Install it only for episode.mode=seal: on naming-mode indices (provenance-detailed-ep-<n>) the rollover action would fail because they are not the alias write index.",
+    "default_state": "hot",
+    "states": [
+      {
+        "name": "hot",
+        "actions": [
+          {
+            "rollover": {
+              "min_size": "1gb"
+            }
+          }
+        ],
+        "transitions": [
+          {
+            "state_name": "warm",
+            "conditions": {
+              "min_rollover_age": "0m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "warm",
+        "actions": [
+          {
+            "force_merge": {
+              "max_num_segments": 1
+            }
+          },
+          {
+            "read_only": {}
+          }
+        ]
+      }
+    ],
+    "ism_template": {
+      "index_patterns": [
+        "provenance-detailed-*",
+        "provenance-summary-*"
+      ],
+      "priority": 100
+    }
+  }
+}

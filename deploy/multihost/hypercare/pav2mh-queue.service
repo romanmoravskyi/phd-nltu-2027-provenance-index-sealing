@@ -1,0 +1,23 @@
+# pav2mh hypercare queue runner (hypercare.py run-queue).
+# Runs the harness once per queue entry in the driver container, independent of any SSH session; resumes at
+# the first unfinished run after a crash or a reboot (enabled by `hypercare start`, so it comes back on boot).
+# Exit status 2 (bad queue file) is not restarted; every other failure is, after 30 s, without a limit.
+[Unit]
+Description=pav2mh hypercare run queue
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=HOME=/root
+ExecStart=/usr/bin/python3 /opt/pav2mh-hypercare/hypercare.py run-queue
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=2
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,89 @@
+{
+  "index_patterns": [
+    "provenance-detailed-*"
+  ],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s",
+      "plugins.index_state_management.rollover_alias": "provenance-detailed-write"
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "alertId": {
+          "type": "keyword"
+        },
+        "sensorId": {
+          "type": "keyword"
+        },
+        "timestamp": {
+          "type": "date",
+          "format": "epoch_millis"
+        },
+        "windowStart": {
+          "type": "date",
+          "format": "epoch_millis"
+        },
+        "windowEnd": {
+          "type": "date",
+          "format": "epoch_millis"
+        },
+        "provenanceLevel": {
+          "type": "keyword"
+        },
+        "sharedSubgraphRef": {
+          "type": "keyword"
+        },
+        "sharedSubgraphId": {
+          "type": "keyword"
+        },
+        "parentRefs": {
+          "type": "long"
+        },
+        "tupleCount": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "keyword"
+        },
+        "depth": {
+          "type": "integer"
+        },
+        "fanIn": {
+          "type": "integer"
+        },
+        "provenance": {
+          "type": "object",
+          "dynamic": true,
+          "properties": {
+            "readings": {
+              "type": "object",
+              "dynamic": true,
+              "properties": {
+                "value": {
+                  "type": "double"
+                },
+                "uid": {
+                  "type": "long"
+                },
+                "timestamp": {
+                  "type": "date",
+                  "format": "epoch_millis"
+                }
+              }
+            }
+          }
+        },
+        "episodeSeq": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Episode-seal build (NLTU storage study, Part 2; 2026-11-25): the v2 study3 detailed template (deploy/opensearch/study3/index-template.provenance-detailed.json, explicit double/long/epoch_millis for provenance.readings) plus episodeSeq (integer), the episode number the episode-seal job stamps on every detailed document. Matches provenance-detailed-* , so it also covers the naming-mode indices provenance-detailed-ep-<n>; their rollover_alias setting is inert because nothing rolls them over."
+  }
+}

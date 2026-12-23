@@ -1,0 +1,18 @@
+# Host-networking overlay for compose.service.yml. Used with -HostNetwork:
+#   docker compose -f compose.service.yml -f compose.service.hostnet.yml ...
+# The containers share the machine's network stack: no Docker bridge and no port translation. The port numbers
+# are the same, now bound on the machine directly. Container names no longer resolve through Docker's DNS,
+# so every name a container needs is a host entry, here or in compose.service.yml. Linux engines only.
+# Needs Docker Compose 2.24 or newer for !reset.
+services:
+  opensearch-node:
+    network_mode: host
+    ports: !reset []
+    extra_hosts:
+      - "opensearch-node:127.0.0.1"
+
+  flink-jobmanager:
+    network_mode: host
+    ports: !reset []
+    extra_hosts:
+      - "flink-jobmanager:127.0.0.1"

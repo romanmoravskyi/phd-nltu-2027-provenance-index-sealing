@@ -1,0 +1,67 @@
+# Multi-machine rig: one worker machine = one Flink TaskManager.
+#
+#   * ${TM_SLOTS} slots, 4 by default, so 1, 2 or 3 workers give parallelism 4, 8 or 12.
+#   * The TaskManager advertises ${TM_HOST} (the address the JobManager and the other TaskManagers use to
+#     reach this machine) and fixed RPC, data and metrics ports, all published. The ports differ per worker,
+#     so three TaskManagers can also share one host in a test.
+#   * Host entries map the names flink-jobmanager and opensearch-node to the service machine
+#     (${SERVICE_HOST_ENTRY}) and kafka-broker to the Kafka machine (${KAFKA_HOST_ENTRY}): an IP in a cloud,
+#     the literal host-gateway on Docker Desktop. The job arguments are therefore the same on every rig size
+#     (kafka-broker:29092, opensearch-node:9200).
+#   * A fixed container name per worker (${TM_NAME}), so the harness can read each TaskManager's log.
+#
+# One compose project per worker (-p pav2mh-worker-<i>), so several can run on one host in a test.
+#
+# Variables (set by Reset-MultiHostInfra.ps1, or by hand from multihost.env.example):
+#   SERVICE_HOST_ENTRY  IP of the service machine, or host-gateway
+#   KAFKA_HOST_ENTRY    IP of the Kafka machine (= SERVICE_HOST_ENTRY unless Kafka was moved), or host-gateway
+#   TM_NAME             container name, e.g. pav2mh-tm-1
+#   TM_HOST             address other machines use to reach this TaskManager
+#   TM_RPC_PORT, TM_DATA_PORT, TM_PROM_PORT   fixed ports, published 1:1
+#   TM_SLOTS            default 4
+#   TM_MEM_LIMIT, TM_PROCESS_SIZE   default 4g / 3g, the values of the published runs; lower them for a test
+#                                   with every role on one machine
+
+# Flink: the keys state.backend.rocksdb.memory.managed and state.backend.rocksdb.localdir are not in the Flink
+# configuration that the run manifests record (flink_config), so they probably have no effect. They stay as in the
+# published runs.
+services:
+  flink-taskmanager:
+    image: flink:1.19.1-scala_2.12-java17
+    container_name: ${TM_NAME:?set TM_NAME}
+    command: taskmanager
+    cpus: "4.0"
+    mem_limit: "${TM_MEM_LIMIT:-4g}"
+    ports:
+      - "${TM_RPC_PORT:?set TM_RPC_PORT}:${TM_RPC_PORT}"
+      - "${TM_DATA_PORT:?set TM_DATA_PORT}:${TM_DATA_PORT}"
+      - "${TM_PROM_PORT:?set TM_PROM_PORT}:${TM_PROM_PORT}"
+    extra_hosts:
+      - "flink-jobmanager:${SERVICE_HOST_ENTRY:?set SERVICE_HOST_ENTRY}"
+      - "kafka-broker:${KAFKA_HOST_ENTRY:?set KAFKA_HOST_ENTRY}"
+      - "opensearch-node:${SERVICE_HOST_ENTRY}"
+    volumes:
+      - flink-checkpoints:/data/flink
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        jobmanager.rpc.port: 6123
+        taskmanager.host: ${TM_HOST:?set TM_HOST}
+        taskmanager.bind-host: 0.0.0.0
+        taskmanager.rpc.port: ${TM_RPC_PORT}
+        taskmanager.rpc.bind-port: ${TM_RPC_PORT}
+        taskmanager.data.port: ${TM_DATA_PORT}
+        taskmanager.data.bind-port: ${TM_DATA_PORT}
+        taskmanager.numberOfTaskSlots: ${TM_SLOTS:-4}
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: ${TM_PROM_PORT}
+        taskmanager.memory.process.size: ${TM_PROCESS_SIZE:-3g}
+        taskmanager.memory.managed.fraction: 0.35
+        state.checkpoints.dir: file:///tmp/flink-checkpoints
+        state.savepoints.dir:  file:///tmp/flink-savepoints
+        state.backend: rocksdb
+        state.backend.rocksdb.memory.managed: true
+        state.backend.rocksdb.localdir: /data/flink/rocksdb
+
+volumes:
+  flink-checkpoints:

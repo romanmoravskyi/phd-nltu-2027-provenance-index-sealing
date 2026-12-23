@@ -1,0 +1,146 @@
+{
+  "vertices": [
+    {
+      "id": "3b8db46d9414b2175809cf962cdbe656",
+      "name": "Source: readings-kafka-source -> sensor-reading-map-function",
+      "parallelism": 12
+    },
+    {
+      "id": "cac11a1a703c4c803f02205e3d1b6df2",
+      "name": "Source: metadata-kafka-source -> sensor-metadata-map-function",
+      "parallelism": 12
+    },
+    {
+      "id": "43bcd94d20b75de8cdd832f05fe3151c",
+      "name": "Source: provenance-control-source -> storage-lifecycle-coordinator -> Sink: storage-lifecycle-coordinator-sink",
+      "parallelism": 1
+    },
+    {
+      "id": "958dde041e9ffbc03a263816c81a2cdc",
+      "name": "sensor-reading-metadata-join-function",
+      "parallelism": 12
+    },
+    {
+      "id": "2f7c00c0d4a1df4b6c6b7e13c051df27",
+      "name": "episode-control-operator",
+      "parallelism": 12
+    },
+    {
+      "id": "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+      "name": "sensor-reading-anomaly-process-window-function -> anomaly-detection-result-process-function -> (episode-router -> tiered-provenance-opensearch-sink: Writer, anomaly-alert-kafka-sink: Writer -> anomaly-alert-kafka-sink: Committer, aggregated-results-opensearch-sink: Writer)",
+      "parallelism": 12
+    },
+    {
+      "id": "461c636fad261bf658cf137df76a9fc2",
+      "name": "episode-sealer -> Sink: episode-sealer-sink",
+      "parallelism": 1
+    }
+  ],
+  "plan": {
+    "jid": "03c4c1c6a10806725b343f9729759ee4",
+    "name": "URD-episode-seal-20261125T161246Z-method-r1",
+    "type": "STREAMING",
+    "nodes": [
+      {
+        "id": "461c636fad261bf658cf137df76a9fc2",
+        "parallelism": 1,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "episode-sealer<br/>+- Sink: episode-sealer-sink<br/>",
+        "inputs": [
+          {
+            "num": 0,
+            "id": "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+            "ship_strategy": "REBALANCE",
+            "exchange": "pipelined_bounded"
+          }
+        ],
+        "optimizer_properties": {}
+      },
+      {
+        "id": "aad5c6fa5eb92a15a5e4cb7e177ef4d6",
+        "parallelism": 12,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "Window(TumblingProcessingTimeWindows(60000), ProcessingTimeTrigger, SensorReadingAnomalyDetectionAggregateFunction, PassThroughWindowFunction)<br/>+- anomaly-detection-result-process-function<br/>   :- episode-router<br/>   :  +- tiered-provenance-opensearch-sink: Writer<br/>   :- anomaly-alert-kafka-sink: Writer<br/>   :  +- anomaly-alert-kafka-sink: Committer<br/>   +- aggregated-results-opensearch-sink: Writer<br/>",
+        "inputs": [
+          {
+            "num": 0,
+            "id": "2f7c00c0d4a1df4b6c6b7e13c051df27",
+            "ship_strategy": "HASH",
+            "exchange": "pipelined_bounded"
+          }
+        ],
+        "optimizer_properties": {}
+      },
+      {
+        "id": "2f7c00c0d4a1df4b6c6b7e13c051df27",
+        "parallelism": 12,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "episode-control-operator<br/>",
+        "inputs": [
+          {
+            "num": 0,
+            "id": "958dde041e9ffbc03a263816c81a2cdc",
+            "ship_strategy": "FORWARD",
+            "exchange": "pipelined_bounded"
+          },
+          {
+            "num": 1,
+            "id": "43bcd94d20b75de8cdd832f05fe3151c",
+            "ship_strategy": "BROADCAST",
+            "exchange": "pipelined_bounded"
+          }
+        ],
+        "optimizer_properties": {}
+      },
+      {
+        "id": "958dde041e9ffbc03a263816c81a2cdc",
+        "parallelism": 12,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "sensor-reading-metadata-join-function<br/>",
+        "inputs": [
+          {
+            "num": 0,
+            "id": "3b8db46d9414b2175809cf962cdbe656",
+            "ship_strategy": "HASH",
+            "exchange": "pipelined_bounded"
+          },
+          {
+            "num": 1,
+            "id": "cac11a1a703c4c803f02205e3d1b6df2",
+            "ship_strategy": "HASH",
+            "exchange": "pipelined_bounded"
+          }
+        ],
+        "optimizer_properties": {}
+      },
+      {
+        "id": "3b8db46d9414b2175809cf962cdbe656",
+        "parallelism": 12,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "Source: readings-kafka-source<br/>+- sensor-reading-map-function<br/>",
+        "optimizer_properties": {}
+      },
+      {
+        "id": "cac11a1a703c4c803f02205e3d1b6df2",
+        "parallelism": 12,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "Source: metadata-kafka-source<br/>+- sensor-metadata-map-function<br/>",
+        "optimizer_properties": {}
+      },
+      {
+        "id": "43bcd94d20b75de8cdd832f05fe3151c",
+        "parallelism": 1,
+        "operator": "",
+        "operator_strategy": "",
+        "description": "Source: provenance-control-source<br/>+- storage-lifecycle-coordinator<br/>   +- Sink: storage-lifecycle-coordinator-sink<br/>",
+        "optimizer_properties": {}
+      }
+    ]
+  }
+}

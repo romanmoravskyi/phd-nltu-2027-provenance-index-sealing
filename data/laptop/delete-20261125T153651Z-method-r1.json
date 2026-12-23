@@ -1,0 +1,77 @@
+﻿{
+    "t_start_ms":  1795622080312,
+    "episode":  2,
+    "indices_before":  [
+                           {
+                               "index":  "provenance-detailed-000003",
+                               "docs.count":  "4500",
+                               "docs.deleted":  "0",
+                               "store.size":  "9824015",
+                               "pri.store.size":  "9824015"
+                           },
+                           {
+                               "index":  "provenance-detailed-000004",
+                               "docs.count":  "0",
+                               "docs.deleted":  "0",
+                               "store.size":  "208",
+                               "pri.store.size":  "208"
+                           },
+                           {
+                               "index":  "provenance-detailed-000001",
+                               "docs.count":  "3000",
+                               "docs.deleted":  "0",
+                               "store.size":  "6578041",
+                               "pri.store.size":  "6578041"
+                           },
+                           {
+                               "index":  "provenance-detailed-000002",
+                               "docs.count":  "6000",
+                               "docs.deleted":  "0",
+                               "store.size":  "13213686",
+                               "pri.store.size":  "13213686"
+                           }
+                       ],
+    "actions":  [
+                    {
+                        "index":  "provenance-detailed-000001",
+                        "kind":  "delete-index",
+                        "episode_docs":  3000,
+                        "foreign_docs":  0,
+                        "bytes_before":  "6578041",
+                        "unblock_needed":  false,
+                        "attempts":  [
+                                         {
+                                             "t_call_start_ms":  1795622080318,
+                                             "t_call_end_ms":  1795622080395,
+                                             "ok":  true,
+                                             "deleted":  null,
+                                             "failures":  1
+                                         }
+                                     ]
+                    }
+                ],
+    "t_end_ms":  1795622080401,
+    "indices_after":  [
+                          {
+                              "index":  "provenance-detailed-000003",
+                              "docs.count":  "4500",
+                              "docs.deleted":  "0",
+                              "store.size":  "9824015",
+                              "pri.store.size":  "9824015"
+                          },
+                          {
+                              "index":  "provenance-detailed-000004",
+                              "docs.count":  "0",
+                              "docs.deleted":  "0",
+                              "store.size":  "208",
+                              "pri.store.size":  "208"
+                          },
+                          {
+                              "index":  "provenance-detailed-000002",
+                              "docs.count":  "6000",
+                              "docs.deleted":  "0",
+                              "store.size":  "13213686",
+                              "pri.store.size":  "13213686"
+                          }
+                      ]
+}

@@ -1,0 +1,380 @@
+{
+  "run_id": "20261125T161246Z-method-r1",
+  "scenario": "method",
+  "gate": "method",
+  "rig": "multihost",
+  "rep": 1,
+  "rehearsal": false,
+  "prereg_commit": "ad7b0d51fbc869520680d85b5de5b18512308eaa",
+  "prereg_path": "not published",
+  "prereg_checked": true,
+  "started_utc": "2026-11-25T16:12:46.4224288Z",
+  "status": "collected",
+  "harness": "experiments/episode-seal/Run-EpisodeSeal.ps1",
+  "harness_commit": "7b1f4ff97c22635bf4226a0e0776a6d19fd132e9",
+  "harness_clean": true,
+  "harness_dirty_files": [],
+  "expect_harness_commit": "7b1f4ff97c22635bf4226a0e0776a6d19fd132e9",
+  "expect_jar_sha256": "b016c85d3fc1442d0eeb5534b170521942da67bd8a763ae2f5ec26c1622f04e7",
+  "frozen_commit": "e3d40757c2b1fa5b80a0c829a748a0920c50314f",
+  "jar": "src/jobs/episode-seal-job/target/episode-seal-job-2.0.0.jar",
+  "jar_sha256": "b016c85d3fc1442d0eeb5534b170521942da67bd8a763ae2f5ec26c1622f04e7",
+  "entry_class": "org.romanmoravskyi.phd.JobRunner",
+  "episode_mode": "seal",
+  "ism_policy": "ism-policy.provenance-episode-seal.json",
+  "ism_policy_id": "provenance-episode-seal",
+  "ism_policy_sha256": "1f37ff1f72f223f7867cb53670495b1bf6aab2599a2a6125152c0535e63d983c",
+  "detailed_template": "deploy/opensearch/episode-seal/index-template.provenance-detailed.json",
+  "detailed_template_sha256": "4aacae6023e463d3131df5493bd46dddf0c7617cf547be482ca534e158febcdb",
+  "outside_script": "",
+  "count_max_docs": 3000,
+  "idle_seconds": 90,
+  "crash_episode": "",
+  "delete_episode": 2,
+  "kill_at_s": -1,
+  "restart_delay_s": 5,
+  "expected_job_failures": 0,
+  "workload": {
+    "rps": 2500,
+    "sensors": 5000,
+    "locations": 100,
+    "locations_per_region": 10,
+    "anomaly_share": 0.3,
+    "anomaly_offset_min": 1,
+    "anomaly_mode": "sustained",
+    "metadata_update_min": 5,
+    "load_minutes": 13
+  },
+  "schedule": "0s:SUMMARY,30s:DETAILED,150s:SUMMARY,178s:DETAILED,418s:NONE,485s:DETAILED,665s:SUMMARY",
+  "schedule_entries": [
+    {
+      "OffsetMs": 0,
+      "Level": "SUMMARY"
+    },
+    {
+      "OffsetMs": 30000,
+      "Level": "DETAILED"
+    },
+    {
+      "OffsetMs": 150000,
+      "Level": "SUMMARY"
+    },
+    {
+      "OffsetMs": 178000,
+      "Level": "DETAILED"
+    },
+    {
+      "OffsetMs": 418000,
+      "Level": "NONE"
+    },
+    {
+      "OffsetMs": 485000,
+      "Level": "DETAILED"
+    },
+    {
+      "OffsetMs": 665000,
+      "Level": "SUMMARY"
+    }
+  ],
+  "schedule_episodes": [
+    {
+      "K": 2,
+      "StartMs": 30000,
+      "EndMs": 150000
+    },
+    {
+      "K": 4,
+      "StartMs": 178000,
+      "EndMs": 418000
+    },
+    {
+      "K": 6,
+      "StartMs": 485000,
+      "EndMs": 665000
+    }
+  ],
+  "load_lead_s": 20,
+  "delete_at_s": 880,
+  "tail_s": 120,
+  "bound_after_write_s": 19,
+  "bound_after_change_s": 85,
+  "checkpoint": {
+    "interval_ms": 5000,
+    "min_pause_ms": 2000,
+    "dir": ""
+  },
+  "coordinator_enabled": true,
+  "control_poll_ms": 5000,
+  "chain_patterns": [
+    "Window(TumblingProcessingTimeWindows(60000)",
+    "anomaly-detection-result-process-function",
+    "episode-router",
+    "tiered-provenance-opensearch-sink: Writer"
+  ],
+  "parallelism": 12,
+  "slots_total": 12,
+  "partitions": 24,
+  "sampler_interval_ms": 1000,
+  "flink_poll_ms": 2000,
+  "flink_rest": "http://10.0.0.2:8081",
+  "opensearch": "http://10.0.0.2:9200",
+  "kafka_bootstrap": "10.0.0.2:9092",
+  "jobmanager": {
+    "host": "ssh://root@10.0.0.2",
+    "name": "flink-jobmanager"
+  },
+  "taskmanagers": [
+    {
+      "host": "ssh://root@10.0.0.3",
+      "name": "pav2mh-tm-1"
+    },
+    {
+      "host": "ssh://root@10.0.0.4",
+      "name": "pav2mh-tm-2"
+    },
+    {
+      "host": "ssh://root@10.0.0.5",
+      "name": "pav2mh-tm-3"
+    }
+  ],
+  "files": {
+    "seal-log": "seal-log-20261125T161246Z-method-r1.jsonl",
+    "driver": "driver-20261125T161246Z-method-r1.log",
+    "outside": "outside-20261125T161246Z-method-r1.jsonl",
+    "ism-explain": "ism-explain-20261125T161246Z-method-r1.json",
+    "flink": "flink-20261125T161246Z-method-r1.jsonl",
+    "exceptions": "exceptions-20261125T161246Z-method-r1.json",
+    "manifest": "manifest-20261125T161246Z-method-r1.json",
+    "flink-log": "flink-log-20261125T161246Z-method-r1.log",
+    "samples": "samples-20261125T161246Z-method-r1.csv",
+    "delete": "delete-20261125T161246Z-method-r1.json",
+    "plan": "plan-20261125T161246Z-method-r1.json",
+    "grouped": "grouped-20261125T161246Z-method-r1.json",
+    "background": "background-20261125T161246Z-method-r1.log"
+  },
+  "rig_detail": {
+    "service_addr": "10.0.0.2",
+    "service_docker_host": "ssh://root@10.0.0.2",
+    "kafka_addr": "10.0.0.2",
+    "kafka_docker_host": "ssh://root@10.0.0.2",
+    "prometheus_docker_host": "ssh://root@10.0.0.2",
+    "worker_addrs": [
+      "10.0.0.3",
+      "10.0.0.4",
+      "10.0.0.5"
+    ],
+    "worker_docker_hosts": [
+      "ssh://root@10.0.0.3",
+      "ssh://root@10.0.0.4",
+      "ssh://root@10.0.0.5"
+    ],
+    "slots_per_worker": 4,
+    "host_network": true,
+    "tm_mem_limit": "4g",
+    "tm_process_size": "3g",
+    "service_machine": "Hetzner CCX23 hel1, 4 dedicated vCPU",
+    "worker_machine": "Hetzner CCX23 hel1, 4 dedicated vCPU",
+    "driver_machine": "Hetzner CPX42 hel1, 8 shared vCPU",
+    "kafka_machine": ""
+  },
+  "opensearch_layer": {
+    "cluster_settings": {
+      "plugins.index_state_management.jitter": "0.0",
+      "plugins.index_state_management.job_interval": "1"
+    },
+    "topics": {
+      "input.raw-sensor-reading": 24,
+      "output.sensor-anomaly-alert": 24,
+      "input.sensor-metadata": 8
+    },
+    "detailed_policy_id": "provenance-episode-seal"
+  },
+  "taskmanagers_registered": 3,
+  "flink_config": [
+    {
+      "key": "blob.server.port",
+      "value": "6124"
+    },
+    {
+      "key": "jobmanager.execution.failover-strategy",
+      "value": "region"
+    },
+    {
+      "key": "jobmanager.rpc.address",
+      "value": "flink-jobmanager"
+    },
+    {
+      "key": "jobmanager.memory.jvm-overhead.min",
+      "value": "201326592b"
+    },
+    {
+      "key": "metrics.reporter.prom.factory.class",
+      "value": "org.apache.flink.metrics.prometheus.PrometheusReporterFactory"
+    },
+    {
+      "key": "state.savepoints.dir",
+      "value": "file:///tmp/flink-savepoints"
+    },
+    {
+      "key": "query.server.port",
+      "value": "6125"
+    },
+    {
+      "key": "jobmanager.bind-host",
+      "value": "0.0.0.0"
+    },
+    {
+      "key": "parallelism.default",
+      "value": "1"
+    },
+    {
+      "key": "taskmanager.numberOfTaskSlots",
+      "value": "1"
+    },
+    {
+      "key": "env.java.opts.all",
+      "value": "--add-exports=java.base/sun.net.util=ALL-UNNAMED --add-exports=java.rmi/sun.rmi.registry=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-exports=java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.locks=ALL-UNNAMED"
+    },
+    {
+      "key": "taskmanager.memory.process.size",
+      "value": "1728m"
+    },
+    {
+      "key": "metrics.reporter.prom.port",
+      "value": "9249"
+    },
+    {
+      "key": "taskmanager.bind-host",
+      "value": "0.0.0.0"
+    },
+    {
+      "key": "jobmanager.memory.off-heap.size",
+      "value": "134217728b"
+    },
+    {
+      "key": "jobmanager.memory.process.size",
+      "value": "1600m"
+    },
+    {
+      "key": "web.tmpdir",
+      "value": "/tmp/flink-web-5b31d04d-2785-4351-b09f-e4048f546f6d"
+    },
+    {
+      "key": "jobmanager.rpc.port",
+      "value": "6123"
+    },
+    {
+      "key": "rest.bind-address",
+      "value": "0.0.0.0"
+    },
+    {
+      "key": "taskmanager.load-balance.mode",
+      "value": "SLOTS"
+    },
+    {
+      "key": "rest.address",
+      "value": "0.0.0.0"
+    },
+    {
+      "key": "state.backend",
+      "value": "rocksdb"
+    },
+    {
+      "key": "jobmanager.memory.jvm-metaspace.size",
+      "value": "268435456b"
+    },
+    {
+      "key": "jobmanager.memory.heap.size",
+      "value": "1073741824b"
+    },
+    {
+      "key": "state.checkpoints.dir",
+      "value": "file:///tmp/flink-checkpoints"
+    },
+    {
+      "key": "jobmanager.memory.jvm-overhead.max",
+      "value": "201326592b"
+    }
+  ],
+  "clock_offsets_start": [
+    {
+      "container": "flink-jobmanager",
+      "offset_ms": 452,
+      "rtt_ms": 935
+    },
+    {
+      "container": "pav2mh-tm-1",
+      "offset_ms": 655,
+      "rtt_ms": 1340
+    },
+    {
+      "container": "pav2mh-tm-2",
+      "offset_ms": 674,
+      "rtt_ms": 1381
+    },
+    {
+      "container": "pav2mh-tm-3",
+      "offset_ms": 491,
+      "rtt_ms": 1005
+    }
+  ],
+  "timeline": {
+    "anchor_ms": 1795623360000,
+    "load_launch_ms": 1795623340000,
+    "load_end_plan_ms": 1795624120000,
+    "delete_at_ms": 1795624240000,
+    "tail_end_ms": 1795624360000,
+    "kill_at_ms": -1
+  },
+  "anchor_utc": "2026-11-25T16:16:00.000Z",
+  "program_args": "--job.type episode-seal --run.id 20261125T161246Z-method-r1 --source.bootstrap.servers kafka-broker:29092 --source.topic input.raw-sensor-reading --source.group sensor-reading-processor --processing.windows.size.seconds 60 --sink.bootstrap.servers kafka-broker:29092 --sink.topic output.sensor-anomaly-alert --sink.opensearch.hostname opensearch-node --sink.opensearch.port 9200 --sink.opensearch.batch.size 100 --sink.opensearch.batch.interval.milliseconds 1000 --sink.opensearch.aggregated-readings.index sensor-readings.aggregated --sink.opensearch.anomaly-provenance.index sensor-readings.anomaly.provenance --source.metadata.topic input.sensor-metadata --source.metadata.group sensor-metadata-processor --sink.opensearch.provenance.detailed.alias provenance-detailed-write --sink.opensearch.provenance.summary.alias provenance-summary-write --sink.opensearch.provenance.subgraphs.alias provenance-subgraphs-write --dedup.enabled true --dedup.cache.maxEntries 10000 --storage.tiering.enabled true --storage.coordinator.enabled true --storage.coordinator.refresh.relax.enabled true --control.source.type scheduled --control.poll.ms 5000 --control.schedule 0s:SUMMARY,30s:DETAILED,150s:SUMMARY,178s:DETAILED,418s:NONE,485s:DETAILED,665s:SUMMARY --control.schedule.anchor.epoch.ms 1795623360000 --episode.mode seal --checkpoint.interval.ms 5000 --checkpoint.min-pause.ms 2000",
+  "job_id": "03c4c1c6a10806725b343f9729759ee4",
+  "job_submitted_ms": 1795623231106,
+  "job_running_ms": 1795623231153,
+  "chain_vertex": "Window(TumblingProcessingTimeWindows(60000), ProcessingTimeTrigger, SensorReadingAnomalyDetectionAggregateFunction, PassThroughWindowFunction)<br/>+- anomaly-detection-result-process-function<br/>   :- episode-router<br/>   :  +- tiered-provenance-opensearch-sink: Writer<br/>   :- anomaly-alert-kafka-sink: Writer<br/>   :  +- anomaly-alert-kafka-sink: Committer<br/>   +- aggregated-results-opensearch-sink: Writer<br/>",
+  "chain_ok": true,
+  "chain_nodes": 7,
+  "load_launch_actual_ms": 1795623340002,
+  "driver_exit": 0,
+  "driver": {
+    "driver_run_id": "20261125T161540Z",
+    "load_start_utc": "2026-11-25T16:15:40.491Z",
+    "load_end_utc": "2026-11-25T16:28:40.495Z",
+    "produced": 1955000,
+    "metadata_produced": 5500,
+    "dropped": 0,
+    "seconds": 780.004,
+    "achieved_rps": 2506.4
+  },
+  "seal_log_docs": 91,
+  "job_failures": 0,
+  "job_final": {
+    "state": "RUNNING",
+    "duration": 1129485
+  },
+  "flink_log_lines": 1853,
+  "clock_offsets_end": [
+    {
+      "container": "flink-jobmanager",
+      "offset_ms": 426,
+      "rtt_ms": 879
+    },
+    {
+      "container": "pav2mh-tm-1",
+      "offset_ms": 447,
+      "rtt_ms": 924
+    },
+    {
+      "container": "pav2mh-tm-2",
+      "offset_ms": 451,
+      "rtt_ms": 935
+    },
+    {
+      "container": "pav2mh-tm-3",
+      "offset_ms": 319,
+      "rtt_ms": 659
+    }
+  ],
+  "finished_utc": "2026-11-25T16:32:47.1685340Z",
+  "notes": []
+}

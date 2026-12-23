@@ -1,0 +1,20 @@
+# Queue of the single-machine runs: 9 runs at parallelism 8, about 20 minutes each. Run it as it is:
+#   ./experiments/episode-seal/Invoke-EpisodeSealQueue.ps1 -Queue ./experiments/episode-seal/queue.laptop.txt
+# Same format as the queue of the cloud rig (queue.cloud.txt). Output: results/episode-seal-single-machine/.
+# These are counted runs: they need a git checkout with a clean tree and the built job jar. In a downloaded
+# archive, or with local changes, add -Rehearsal to the "*" line. To edit the queue without making the tree
+# dirty, edit a copy in results/ (git-ignored).
+# To pin the exact code and jar, add to the "*" line:  -ExpectHarnessCommit <sha> -ExpectJarSha256 <sha256>
+# The method runs are spread between the baselines, so a slow drift of the machine does not fall on one scenario.
+
+* -Rig laptop -Campaign episode-seal-single-machine
+
+lap-method-r1   -Scenario method  -Reps 1 -FirstRep 1
+lap-polled-r1   -Scenario polled  -Reps 1 -FirstRep 1
+lap-method-r2   -Scenario method  -Reps 1 -FirstRep 2
+lap-count-r1    -Scenario count   -Reps 1 -FirstRep 1
+lap-method-r3   -Scenario method  -Reps 1 -FirstRep 3
+lap-naming-r1   -Scenario naming  -Reps 1 -FirstRep 1
+lap-restart-r1  -Scenario restart -Reps 1 -FirstRep 1
+lap-crash-r1    -Scenario crash   -Reps 1 -FirstRep 1
+lap-backlog-r1  -Scenario backlog -Reps 1 -FirstRep 1

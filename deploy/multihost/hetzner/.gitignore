@@ -1,0 +1,9 @@
+# State holds the rig's private SSH key; tfvars may hold your IP address. Neither goes into git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+*.tfplan
+crash.log
+crash.*.log

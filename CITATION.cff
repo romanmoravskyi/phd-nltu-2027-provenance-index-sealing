@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Provenance index sealing: code, experiment scripts and raw data"
+message: "If you use this repository, please cite the article below."
+type: software
+authors:
+  - family-names: Moravskyi
+    given-names: Roman
+    affiliation: "Lviv Polytechnic National University"
+repository-code: "https://github.com/romanmoravskyi/phd-nltu-2027-provenance-index-sealing"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Improvement of a Lifecycle Control Method for Provenance Metadata Indices in Stream Processing Software"
+  authors:
+    - family-names: Moravskyi
+      given-names: R.
+    - family-names: Levus
+      given-names: Y.
+  journal: "Scientific Bulletin of UNFU"
+  volume: 37
+  issue: 1
+  year: 2027
+  status: in-press
