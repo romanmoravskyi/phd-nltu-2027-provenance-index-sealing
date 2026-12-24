@@ -179,7 +179,8 @@ class BackgroundScriptTests(unittest.TestCase):
         self.assertEqual(first[-1]['is_write_index'], 'false')
         self.assertEqual(first[-1]['index_total'], '3000')
         ticks = sorted({int(r['t_ms']) for r in rows})
-        self.assertTrue(all(t % 1000 < 400 for t in ticks), ticks[:5])           # ticks on the second
+        # ticks on the second; a sleep can end a few ms early, so up to 50 ms before it is allowed
+        self.assertTrue(all((t + 50) % 1000 < 450 for t in ticks), ticks[:5])
         with open(actions, encoding='utf-8-sig') as f:
             acts = [json.loads(l) for l in f if l.strip()]
         roll = [a for a in acts if a.get('action') == 'rollover']
