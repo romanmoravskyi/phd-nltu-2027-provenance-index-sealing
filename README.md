@@ -1,5 +1,7 @@
 # Provenance index sealing
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25597086.svg)](https://doi.org/10.5281/zenodo.25597086)
+
 Code, experiment scripts and raw data of one article about closing an OpenSearch provenance index when a
 detailed-capture episode of an Apache Flink job ends.
 
